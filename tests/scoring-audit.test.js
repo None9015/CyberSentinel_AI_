@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {analyzeInput} from '../src/engine/analyzer.js';
+import {rules} from '../src/config/rules.js';
+const cases=JSON.parse(readFileSync(new URL('../examples/scoring-audit.json',import.meta.url),'utf8'));
+const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');
+const script=html.split('<script>')[1].split('</script>')[0];
+const context=vm.createContext({URL,Response});
+vm.runInContext(script.slice(0,script.indexOf('const $=id=>'))+'\nglobalThis.analyze=analyzeInput;})();',context);
+for(const c of cases)test('scoring audit: '+c.label,()=>{
+ const r=analyzeInput(c.input,c.type),ids=r.indicators.map(i=>i.id);
+ assert.ok(r.risk_score>=c.min&&r.risk_score<=c.max,`${r.risk_score} outside [${c.min},${c.max}] (${ids})`);
+ if(c.must)assert.ok(ids.includes(c.must),`missing ${c.must}: ${ids}`);
+ if(c.forbid)assert.ok(!ids.includes(c.forbid),`unexpected ${c.forbid}`);
+ assert.equal(r.rule_score,r.risk_score);
+ assert.equal(r.indicators.reduce((sum,i)=>sum+i.points,0),r.risk_score);
+ assert.equal(r.score_breakdown.message_points+r.score_breakdown.url_points,r.risk_score);
+ assert.equal(new Set(r.indicators.filter(i=>i.scored).map(i=>i.overlap_group)).size,r.indicators.filter(i=>i.scored).length);
+ assert.deepEqual(JSON.parse(JSON.stringify(context.analyze(c.input,c.type))),r);
+});
+test('shortener explicitly indicates unknown destination',()=>{const r=analyzeInput('https://bit.ly/EXAMPLE-TEST-ONLY');assert.match(r.summary,/Destination hidden/);assert.equal(r.metadata.verification_status,'not_independently_verified');});
+test('same encoded login risk in plain and QR inputs',()=>{const s='https://paypa1.test/%6cogin';assert.equal(analyzeInput(s,'url').rule_score,analyzeInput(s,'message').rule_score);});
+test('secret values not included in new evidence',()=>{const r=analyzeInput('Send me your OTP 123456. https://paypal.com:SecretPW@example.test/login?token=DoNotReturnThis');assert.doesNotMatch(JSON.stringify(r),/123456|SecretPW|DoNotReturnThis/);});
+test('risk scores are explicitly not probabilities',()=>{const r=analyzeInput('https://example.test');assert.match(r.disclaimer,/not the probability/);assert.equal(r.metadata.score_interpretation,'heuristic_warning_strength_not_probability');assert.match(html,new RegExp(`${Object.keys(rules).length} indicators`));});

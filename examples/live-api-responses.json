@@ -1,0 +1,1529 @@
+{
+  "health": {
+    "success": true,
+    "status": "ok",
+    "engine_version": "1.5.0",
+    "external_requests": false,
+    "optional_ai_configured": false
+  },
+  "regression": [
+    {
+      "label": "Bank verification",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "CREDENTIAL_REQUEST",
+            "title": "Sensitive information requested",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "credential_theft",
+            "evidence": [
+              "Request term: share",
+              "Credential term: otp"
+            ],
+            "explanation": "The message asks for sensitive credentials or verification codes.",
+            "recommended_action": "Never disclose OTPs, PINs, passwords or card details."
+          },
+          {
+            "id": "URGENCY_LANGUAGE",
+            "title": "Urgency or threat",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "urgency",
+            "evidence": [
+              "Detected an urgency phrase or account/consequence threat"
+            ],
+            "explanation": "The wording pressures you to act quickly or threatens consequences.",
+            "recommended_action": "Verify the claim independently before taking action.",
+            "exclusion_reason": "score_cap"
+          },
+          {
+            "id": "BRAND_IMPERSONATION",
+            "title": "Suspected brand impersonation",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: hdfc bank"
+            ],
+            "explanation": "A known organization is named alongside a suspicious request.",
+            "recommended_action": "Contact the organization through its official app or website.",
+            "exclusion_reason": "score_cap"
+          },
+          {
+            "id": "KYC_REQUEST",
+            "title": "Suspicious KYC request",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: update pan"
+            ],
+            "explanation": "Identity verification language appears alongside suspicious pressure, payment or link signals.",
+            "recommended_action": "Check KYC status in the official banking app.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "COMBO_ACCOUNT_LINK",
+            "title": "Account threat with unverified link",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 30,
+            "points": 30,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Account restriction or service threat with action requested through an unverified link"
+            ],
+            "explanation": "An account restriction or service threat is paired with an instruction to act through a non-allowlisted link.",
+            "recommended_action": "Ignore the supplied link and independently check your account or service status."
+          },
+          {
+            "id": "COMBO_DIRECT_CREDENTIAL",
+            "title": "Direct disclosure to another person",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 15,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "combination",
+            "evidence": [
+              "Sensitive credential paired with direct disclosure wording"
+            ],
+            "explanation": "The request uses disclosure wording such as share, send or tell for a sensitive credential.",
+            "recommended_action": "Do not disclose authentication codes or passwords to another person.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "GENERIC_GREETING",
+            "title": "Generic greeting",
+            "source": "message",
+            "severity": "LOW",
+            "weight": 2,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "greeting",
+            "evidence": [
+              "dear customer"
+            ],
+            "explanation": "The sender uses an impersonal greeting; this is a weak signal.",
+            "recommended_action": "Check the sender identity independently.",
+            "exclusion_reason": "score_cap"
+          },
+          {
+            "id": "LOOKALIKE_DOMAIN",
+            "title": "Potential lookalike domain",
+            "source": "url",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "domain_deception",
+            "evidence": [
+              "Brand resemblance: hdfc"
+            ],
+            "explanation": "The destination resembles or misleadingly contains a known brand.",
+            "recommended_action": "Open the official website independently."
+          },
+          {
+            "id": "URL_PATTERN",
+            "title": "Suspicious URL structure",
+            "source": "url",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "url_pattern",
+            "evidence": [
+              "Sensitive path with suspicious destination"
+            ],
+            "explanation": "A risky domain accompanies a sensitive path, or the URL has unusual encoding or parameters.",
+            "recommended_action": "Use the official site instead of the submitted link.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "URL_BRAND_LOGIN",
+            "title": "Lookalike domain requesting account access",
+            "source": "url",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "url_pattern",
+            "evidence": [
+              "Brand resemblance and account, verification or payment wording on the same link"
+            ],
+            "explanation": "A brand-like destination also contains login, verification, KYC or payment wording.",
+            "recommended_action": "Do not enter credentials or payment information. Use the official app or address."
+          },
+          {
+            "id": "COMBO_BRAND",
+            "title": "Coordinated brand deception",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 15,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "combination",
+            "evidence": [
+              "Suspected brand + lookalike domain + pressure or credential request"
+            ],
+            "explanation": "A lookalike link, suspected impersonation and pressure or credential request appear together.",
+            "recommended_action": "Use the official app or manually enter the verified official address.",
+            "exclusion_reason": "overlap"
+          }
+        ],
+        "rule_score": 100,
+        "risk_score": 100,
+        "risk_category": "CRITICAL",
+        "score_breakdown": {
+          "message_points": 55,
+          "url_points": 45,
+          "uncapped_score": 122,
+          "final_score": 100,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [
+          {
+            "hostname": "hdfcbank-secure.test",
+            "registrable_domain": "hdfcbank-secure.test",
+            "risk_score": 45,
+            "risk_category": "HIGH",
+            "indicators": [
+              "LOOKALIKE_DOMAIN",
+              "URL_PATTERN",
+              "URL_BRAND_LOGIN"
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Never disclose OTPs, PINs, passwords or card details.",
+          "Verify the claim independently before taking action.",
+          "Contact the organization through its official app or website.",
+          "Check KYC status in the official banking app.",
+          "Ignore the supplied link and independently check your account or service status.",
+          "Do not disclose authentication codes or passwords to another person.",
+          "Check the sender identity independently.",
+          "Open the official website independently.",
+          "Use the official site instead of the submitted link.",
+          "Do not enter credentials or payment information. Use the official app or address.",
+          "Use the official app or manually enter the verified official address.",
+          "Do not open the suspicious link until you verify it.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": 0
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Digital arrest",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "URGENCY_LANGUAGE",
+            "title": "Urgency or threat",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "urgency",
+            "evidence": [
+              "Detected an urgency phrase or account/consequence threat"
+            ],
+            "explanation": "The wording pressures you to act quickly or threatens consequences.",
+            "recommended_action": "Verify the claim independently before taking action."
+          },
+          {
+            "id": "PAYMENT_REQUEST",
+            "title": "Suspicious payment request",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "payment",
+            "evidence": [
+              "Payment action with currency or QR and suspicious context"
+            ],
+            "explanation": "A payment or transfer is requested in a potentially deceptive context.",
+            "recommended_action": "Do not transfer money or approve UPI requests before independent verification."
+          },
+          {
+            "id": "BRAND_IMPERSONATION",
+            "title": "Suspected brand impersonation",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: rbi"
+            ],
+            "explanation": "A known organization is named alongside a suspicious request.",
+            "recommended_action": "Contact the organization through its official app or website."
+          },
+          {
+            "id": "AUTHORITY_IMPERSONATION",
+            "title": "Suspected authority impersonation",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: cbi"
+            ],
+            "explanation": "A named public authority appears with a coercive or suspicious request.",
+            "recommended_action": "Verify through independently obtained official contact details.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "DIGITAL_ARREST",
+            "title": "Digital arrest coercion",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 30,
+            "points": 30,
+            "scored": true,
+            "overlap_group": "coercive_arrest",
+            "evidence": [
+              "Authority reference plus arrest, isolation or safe-account coercion"
+            ],
+            "explanation": "A claimed authority combines arrest or investigation language with isolation, video-call pressure or a safe-account demand.",
+            "recommended_action": "End the call. Do not transfer money; independently contact the police or report suspected cybercrime."
+          },
+          {
+            "id": "COURIER_SCAM",
+            "title": "Suspicious courier notification",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: parcel"
+            ],
+            "explanation": "Delivery or customs language accompanies a suspicious request.",
+            "recommended_action": "Check tracking using the courier’s official website.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "GOVERNMENT_IMPERSONATION",
+            "title": "Suspected government impersonation",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: cbi"
+            ],
+            "explanation": "An authority is named alongside a suspicious demand.",
+            "recommended_action": "Verify the claim using the agency’s official contact channel.",
+            "exclusion_reason": "overlap"
+          }
+        ],
+        "rule_score": 70,
+        "risk_score": 70,
+        "risk_category": "CRITICAL",
+        "score_breakdown": {
+          "message_points": 70,
+          "url_points": 0,
+          "uncapped_score": 70,
+          "final_score": 70,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [],
+        "recommended_actions": [
+          "Verify the claim independently before taking action.",
+          "Do not transfer money or approve UPI requests before independent verification.",
+          "Contact the organization through its official app or website.",
+          "Verify through independently obtained official contact details.",
+          "End the call. Do not transfer money; independently contact the police or report suspected cybercrime.",
+          "Check tracking using the courier’s official website.",
+          "Verify the claim using the agency’s official contact channel.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": null
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "KBC lottery",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "LOTTERY_SCAM",
+            "title": "Suspicious lottery claim",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 15,
+            "points": 15,
+            "scored": true,
+            "overlap_group": "prize",
+            "evidence": [
+              "Prize or lottery language plus claim request"
+            ],
+            "explanation": "An unexpected prize is tied to a claim request, payment or private contact.",
+            "recommended_action": "Do not pay or disclose information to collect an unexpected prize."
+          },
+          {
+            "id": "PRIZE_BAIT",
+            "title": "Lottery or prize bait",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "prize",
+            "evidence": [
+              "Context term: you won"
+            ],
+            "explanation": "Unexpected rewards are used alongside a request or link.",
+            "recommended_action": "Do not pay fees or share credentials to claim prizes.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "PLATFORM_MIGRATION",
+            "title": "Suspicious platform migration",
+            "source": "message",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 5,
+            "scored": true,
+            "overlap_group": "migration",
+            "evidence": [
+              "Platform: whatsapp"
+            ],
+            "explanation": "A request to move to a messaging platform accompanies other warning signs.",
+            "recommended_action": "Avoid moving to an unverified private chat."
+          },
+          {
+            "id": "COMBO_LOTTERY",
+            "title": "Private prize-claim funnel",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Lottery claim + private messaging request"
+            ],
+            "explanation": "An unexpected lottery claim is paired with a request to move to a private messaging channel.",
+            "recommended_action": "Do not contact the supplied number; verify the prize independently."
+          }
+        ],
+        "rule_score": 40,
+        "risk_score": 40,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 40,
+          "url_points": 0,
+          "uncapped_score": 40,
+          "final_score": 40,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [],
+        "recommended_actions": [
+          "Do not pay or disclose information to collect an unexpected prize.",
+          "Do not pay fees or share credentials to claim prizes.",
+          "Avoid moving to an unverified private chat.",
+          "Do not contact the supplied number; verify the prize independently."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": null
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Hinglish KYC",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "URGENCY_LANGUAGE",
+            "title": "Urgency or threat",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "urgency",
+            "evidence": [
+              "Detected an urgency phrase or account/consequence threat"
+            ],
+            "explanation": "The wording pressures you to act quickly or threatens consequences.",
+            "recommended_action": "Verify the claim independently before taking action."
+          },
+          {
+            "id": "KYC_REQUEST",
+            "title": "Suspicious KYC request",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: kyc"
+            ],
+            "explanation": "Identity verification language appears alongside suspicious pressure, payment or link signals.",
+            "recommended_action": "Check KYC status in the official banking app."
+          },
+          {
+            "id": "COMBO_ACCOUNT_LINK",
+            "title": "Account threat with unverified link",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 30,
+            "points": 30,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Account restriction or service threat with action requested through an unverified link"
+            ],
+            "explanation": "An account restriction or service threat is paired with an instruction to act through a non-allowlisted link.",
+            "recommended_action": "Ignore the supplied link and independently check your account or service status."
+          },
+          {
+            "id": "SHORTENED_URL",
+            "title": "Shortened URL",
+            "source": "url",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "shortener",
+            "evidence": [
+              "Known shortening service"
+            ],
+            "explanation": "The link hides its final destination; no expansion was attempted.",
+            "recommended_action": "Ask for the original official destination."
+          },
+          {
+            "id": "COMBO_KYC",
+            "title": "Hidden destination under pressure",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "combination",
+            "evidence": [
+              "KYC request + urgency + shortened URL"
+            ],
+            "explanation": "An urgent KYC request is paired with a shortened link whose destination is unknown.",
+            "recommended_action": "Check KYC directly in the official app; avoid the shortened link.",
+            "exclusion_reason": "overlap"
+          }
+        ],
+        "rule_score": 60,
+        "risk_score": 60,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 50,
+          "url_points": 10,
+          "uncapped_score": 60,
+          "final_score": 60,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [
+          {
+            "hostname": "bit.ly",
+            "registrable_domain": "bit.ly",
+            "risk_score": 10,
+            "risk_category": "LOW",
+            "indicators": [
+              "SHORTENED_URL"
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Verify the claim independently before taking action.",
+          "Check KYC status in the official banking app.",
+          "Ignore the supplied link and independently check your account or service status.",
+          "Ask for the original official destination.",
+          "Check KYC directly in the official app; avoid the shortened link.",
+          "Do not open the suspicious link until you verify it."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": 0
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Benign bank alert",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [],
+        "rule_score": 0,
+        "risk_score": 0,
+        "risk_category": "LOW",
+        "score_breakdown": {
+          "message_points": 0,
+          "url_points": 0,
+          "uncapped_score": 0,
+          "final_score": 0,
+          "max_score": 100
+        },
+        "summary": "No configured warning signs were detected. The sender and destination have not been verified.",
+        "detected_urls": [],
+        "recommended_actions": [
+          "Verify unexpected requests independently; a low score does not guarantee safety."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": null
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Hindi OTP",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "CREDENTIAL_REQUEST",
+            "title": "Sensitive information requested",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "credential_theft",
+            "evidence": [
+              "Sensitive credential and request wording (Hindi/Hinglish)"
+            ],
+            "explanation": "The message asks for sensitive credentials or verification codes.",
+            "recommended_action": "Never disclose OTPs, PINs, passwords or card details."
+          },
+          {
+            "id": "URGENCY_LANGUAGE",
+            "title": "Urgency or threat",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "urgency",
+            "evidence": [
+              "Detected an urgency phrase or account/consequence threat"
+            ],
+            "explanation": "The wording pressures you to act quickly or threatens consequences.",
+            "recommended_action": "Verify the claim independently before taking action.",
+            "exclusion_reason": "score_cap"
+          },
+          {
+            "id": "COMBO_ACCOUNT_LINK",
+            "title": "Account threat with unverified link",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 30,
+            "points": 30,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Account restriction or service threat with action requested through an unverified link"
+            ],
+            "explanation": "An account restriction or service threat is paired with an instruction to act through a non-allowlisted link.",
+            "recommended_action": "Ignore the supplied link and independently check your account or service status."
+          },
+          {
+            "id": "COMBO_DIRECT_CREDENTIAL",
+            "title": "Direct disclosure to another person",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 15,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "combination",
+            "evidence": [
+              "Sensitive credential paired with direct disclosure wording"
+            ],
+            "explanation": "The request uses disclosure wording such as share, send or tell for a sensitive credential.",
+            "recommended_action": "Do not disclose authentication codes or passwords to another person.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "HTTP_URL",
+            "title": "Unencrypted HTTP",
+            "source": "url",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "transport",
+            "evidence": [
+              "Explicit HTTP scheme"
+            ],
+            "explanation": "The submitted URL explicitly uses HTTP rather than HTTPS.",
+            "recommended_action": "Never enter sensitive information over HTTP.",
+            "exclusion_reason": "score_cap"
+          },
+          {
+            "id": "LOOKALIKE_DOMAIN",
+            "title": "Potential lookalike domain",
+            "source": "url",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "domain_deception",
+            "evidence": [
+              "Brand resemblance: sbi"
+            ],
+            "explanation": "The destination resembles or misleadingly contains a known brand.",
+            "recommended_action": "Open the official website independently."
+          },
+          {
+            "id": "URL_PATTERN",
+            "title": "Suspicious URL structure",
+            "source": "url",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "url_pattern",
+            "evidence": [
+              "Sensitive path with suspicious destination"
+            ],
+            "explanation": "A risky domain accompanies a sensitive path, or the URL has unusual encoding or parameters.",
+            "recommended_action": "Use the official site instead of the submitted link.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "URL_BRAND_LOGIN",
+            "title": "Lookalike domain requesting account access",
+            "source": "url",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "url_pattern",
+            "evidence": [
+              "Brand resemblance and account, verification or payment wording on the same link"
+            ],
+            "explanation": "A brand-like destination also contains login, verification, KYC or payment wording.",
+            "recommended_action": "Do not enter credentials or payment information. Use the official app or address."
+          }
+        ],
+        "rule_score": 100,
+        "risk_score": 100,
+        "risk_category": "CRITICAL",
+        "score_breakdown": {
+          "message_points": 55,
+          "url_points": 45,
+          "uncapped_score": 115,
+          "final_score": 100,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [
+          {
+            "hostname": "sbi-verify.test",
+            "registrable_domain": "sbi-verify.test",
+            "risk_score": 50,
+            "risk_category": "HIGH",
+            "indicators": [
+              "HTTP_URL",
+              "LOOKALIKE_DOMAIN",
+              "URL_PATTERN",
+              "URL_BRAND_LOGIN"
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Never disclose OTPs, PINs, passwords or card details.",
+          "Verify the claim independently before taking action.",
+          "Ignore the supplied link and independently check your account or service status.",
+          "Do not disclose authentication codes or passwords to another person.",
+          "Never enter sensitive information over HTTP.",
+          "Open the official website independently.",
+          "Use the official site instead of the submitted link.",
+          "Do not enter credentials or payment information. Use the official app or address.",
+          "Do not open the suspicious link until you verify it.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": 0
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Synthetic internship scam",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "URGENCY_LANGUAGE",
+            "title": "Urgency or threat",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "urgency",
+            "evidence": [
+              "Detected an urgency phrase or account/consequence threat"
+            ],
+            "explanation": "The wording pressures you to act quickly or threatens consequences.",
+            "recommended_action": "Verify the claim independently before taking action."
+          },
+          {
+            "id": "PAYMENT_REQUEST",
+            "title": "Suspicious payment request",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "payment",
+            "evidence": [
+              "Payment phrase: registration fee"
+            ],
+            "explanation": "A payment or transfer is requested in a potentially deceptive context.",
+            "recommended_action": "Do not transfer money or approve UPI requests before independent verification."
+          },
+          {
+            "id": "JOB_SCAM",
+            "title": "Suspicious job or internship offer",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: internship"
+            ],
+            "explanation": "Employment language accompanies suspicious fees or promises.",
+            "recommended_action": "Verify the opportunity through the employer’s official careers page."
+          },
+          {
+            "id": "COMBO_FEE",
+            "title": "Upfront fee tied to a promised benefit",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Payment demand linked to job, prize or parcel benefit"
+            ],
+            "explanation": "A job, prize or parcel claim is combined with an upfront fee or payment demand.",
+            "recommended_action": "Verify the claim independently before paying any fee."
+          },
+          {
+            "id": "PLATFORM_MIGRATION",
+            "title": "Suspicious platform migration",
+            "source": "message",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 5,
+            "scored": true,
+            "overlap_group": "migration",
+            "evidence": [
+              "Platform: telegram"
+            ],
+            "explanation": "A request to move to a messaging platform accompanies other warning signs.",
+            "recommended_action": "Avoid moving to an unverified private chat."
+          }
+        ],
+        "rule_score": 65,
+        "risk_score": 65,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 65,
+          "url_points": 0,
+          "uncapped_score": 65,
+          "final_score": 65,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [],
+        "recommended_actions": [
+          "Verify the claim independently before taking action.",
+          "Do not transfer money or approve UPI requests before independent verification.",
+          "Verify the opportunity through the employer’s official careers page.",
+          "Verify the claim independently before paying any fee.",
+          "Avoid moving to an unverified private chat.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": null
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Suspicious courier",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "URGENCY_LANGUAGE",
+            "title": "Urgency or threat",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "urgency",
+            "evidence": [
+              "Detected an urgency phrase or account/consequence threat"
+            ],
+            "explanation": "The wording pressures you to act quickly or threatens consequences.",
+            "recommended_action": "Verify the claim independently before taking action."
+          },
+          {
+            "id": "PAYMENT_REQUEST",
+            "title": "Suspicious payment request",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "payment",
+            "evidence": [
+              "Payment phrase: parcel release fee"
+            ],
+            "explanation": "A payment or transfer is requested in a potentially deceptive context.",
+            "recommended_action": "Do not transfer money or approve UPI requests before independent verification."
+          },
+          {
+            "id": "AUTHORITY_IMPERSONATION",
+            "title": "Suspected authority impersonation",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 10,
+            "scored": true,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: customs"
+            ],
+            "explanation": "A named public authority appears with a coercive or suspicious request.",
+            "recommended_action": "Verify through independently obtained official contact details."
+          },
+          {
+            "id": "COURIER_SCAM",
+            "title": "Suspicious courier notification",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: parcel"
+            ],
+            "explanation": "Delivery or customs language accompanies a suspicious request.",
+            "recommended_action": "Check tracking using the courier’s official website.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "COMBO_DELIVERY_LINK",
+            "title": "Delivery problem with an unverified link",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 30,
+            "points": 30,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Delivery problem plus action through an unverified link"
+            ],
+            "explanation": "A failed delivery or address problem is tied to an instruction to change details through an unfamiliar link.",
+            "recommended_action": "Check the shipment through the courier’s official app or website."
+          },
+          {
+            "id": "GOVERNMENT_IMPERSONATION",
+            "title": "Suspected government impersonation",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "scenario",
+            "evidence": [
+              "Context term: customs"
+            ],
+            "explanation": "An authority is named alongside a suspicious demand.",
+            "recommended_action": "Verify the claim using the agency’s official contact channel.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "COMBO_FEE",
+            "title": "Upfront fee tied to a promised benefit",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "combination",
+            "evidence": [
+              "Payment demand linked to job, prize or parcel benefit"
+            ],
+            "explanation": "A job, prize or parcel claim is combined with an upfront fee or payment demand.",
+            "recommended_action": "Verify the claim independently before paying any fee.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "HTTP_URL",
+            "title": "Unencrypted HTTP",
+            "source": "url",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 5,
+            "scored": true,
+            "overlap_group": "transport",
+            "evidence": [
+              "Explicit HTTP scheme"
+            ],
+            "explanation": "The submitted URL explicitly uses HTTP rather than HTTPS.",
+            "recommended_action": "Never enter sensitive information over HTTP."
+          }
+        ],
+        "rule_score": 75,
+        "risk_score": 75,
+        "risk_category": "CRITICAL",
+        "score_breakdown": {
+          "message_points": 70,
+          "url_points": 5,
+          "uncapped_score": 75,
+          "final_score": 75,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [
+          {
+            "hostname": "courier-release.test",
+            "registrable_domain": "courier-release.test",
+            "risk_score": 5,
+            "risk_category": "LOW",
+            "indicators": [
+              "HTTP_URL"
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Verify the claim independently before taking action.",
+          "Do not transfer money or approve UPI requests before independent verification.",
+          "Verify through independently obtained official contact details.",
+          "Check tracking using the courier’s official website.",
+          "Check the shipment through the courier’s official app or website.",
+          "Verify the claim using the agency’s official contact channel.",
+          "Verify the claim independently before paying any fee.",
+          "Never enter sensitive information over HTTP.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": 0
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Remote access",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "REMOTE_ACCESS",
+            "title": "Remote access requested",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "remote_access",
+            "evidence": [
+              "Remote-control software plus action request"
+            ],
+            "explanation": "The message requests installation or use of remote-control or screen-sharing software.",
+            "recommended_action": "Do not give unknown people remote access or share your screen during banking."
+          },
+          {
+            "id": "COMBO_REMOTE",
+            "title": "Remote access to financial or account information",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Remote access request in an account or payment context"
+            ],
+            "explanation": "Remote-control software is requested in an account, payment or banking context.",
+            "recommended_action": "Do not grant remote access. Contact the provider independently."
+          }
+        ],
+        "rule_score": 45,
+        "risk_score": 45,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 45,
+          "url_points": 0,
+          "uncapped_score": 45,
+          "final_score": 45,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [],
+        "recommended_actions": [
+          "Do not give unknown people remote access or share your screen during banking.",
+          "Do not grant remote access. Contact the provider independently.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": null
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Suspicious URL",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "url",
+        "indicators": [
+          {
+            "id": "HTTP_URL",
+            "title": "Unencrypted HTTP",
+            "source": "url",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 5,
+            "scored": true,
+            "overlap_group": "transport",
+            "evidence": [
+              "Explicit HTTP scheme"
+            ],
+            "explanation": "The submitted URL explicitly uses HTTP rather than HTTPS.",
+            "recommended_action": "Never enter sensitive information over HTTP."
+          },
+          {
+            "id": "LOOKALIKE_DOMAIN",
+            "title": "Potential lookalike domain",
+            "source": "url",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "domain_deception",
+            "evidence": [
+              "Brand resemblance: paypal"
+            ],
+            "explanation": "The destination resembles or misleadingly contains a known brand.",
+            "recommended_action": "Open the official website independently."
+          },
+          {
+            "id": "URL_PATTERN",
+            "title": "Suspicious URL structure",
+            "source": "url",
+            "severity": "LOW",
+            "weight": 5,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "url_pattern",
+            "evidence": [
+              "Sensitive path with suspicious destination"
+            ],
+            "explanation": "A risky domain accompanies a sensitive path, or the URL has unusual encoding or parameters.",
+            "recommended_action": "Use the official site instead of the submitted link.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "URL_BRAND_LOGIN",
+            "title": "Lookalike domain requesting account access",
+            "source": "url",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "url_pattern",
+            "evidence": [
+              "Brand resemblance and account, verification or payment wording on the same link"
+            ],
+            "explanation": "A brand-like destination also contains login, verification, KYC or payment wording.",
+            "recommended_action": "Do not enter credentials or payment information. Use the official app or address."
+          }
+        ],
+        "rule_score": 50,
+        "risk_score": 50,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 0,
+          "url_points": 50,
+          "uncapped_score": 50,
+          "final_score": 50,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [
+          {
+            "hostname": "paypa1.test",
+            "registrable_domain": "paypa1.test",
+            "risk_score": 50,
+            "risk_category": "HIGH",
+            "indicators": [
+              "HTTP_URL",
+              "LOOKALIKE_DOMAIN",
+              "URL_PATTERN",
+              "URL_BRAND_LOGIN"
+            ]
+          }
+        ],
+        "recommended_actions": [
+          "Never enter sensitive information over HTTP.",
+          "Open the official website independently.",
+          "Use the official site instead of the submitted link.",
+          "Do not enter credentials or payment information. Use the official app or address.",
+          "Do not open the suspicious link until you verify it."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": 0
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Refund",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "message",
+        "indicators": [
+          {
+            "id": "CREDENTIAL_REQUEST",
+            "title": "Sensitive information requested",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "credential_theft",
+            "evidence": [
+              "Request term: enter",
+              "Credential term: upi pin"
+            ],
+            "explanation": "The message asks for sensitive credentials or verification codes.",
+            "recommended_action": "Never disclose OTPs, PINs, passwords or card details."
+          },
+          {
+            "id": "PAYMENT_REQUEST",
+            "title": "Suspicious payment request",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "payment",
+            "evidence": [
+              "Payment action with currency or QR and suspicious context"
+            ],
+            "explanation": "A payment or transfer is requested in a potentially deceptive context.",
+            "recommended_action": "Do not transfer money or approve UPI requests before independent verification."
+          },
+          {
+            "id": "COMBO_REFUND",
+            "title": "Pay or authenticate to receive money",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 20,
+            "points": 20,
+            "scored": true,
+            "overlap_group": "combination",
+            "evidence": [
+              "Refund or reward tied to payment, QR scan or sensitive credentials"
+            ],
+            "explanation": "The request combines receiving money or a refund with a payment, QR scan or credential demand.",
+            "recommended_action": "Never pay a stranger or enter a UPI PIN to receive money."
+          }
+        ],
+        "rule_score": 65,
+        "risk_score": 65,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 65,
+          "url_points": 0,
+          "uncapped_score": 65,
+          "final_score": 65,
+          "max_score": 100
+        },
+        "summary": "Multiple or strong suspicious indicators were detected.",
+        "detected_urls": [],
+        "recommended_actions": [
+          "Never disclose OTPs, PINs, passwords or card details.",
+          "Do not transfer money or approve UPI requests before independent verification.",
+          "Never pay a stranger or enter a UPI PIN to receive money.",
+          "If money was lost, contact your bank promptly and report financial cybercrime at 1930 or cybercrime.gov.in."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false,
+          "score_basis": "strongest_message_and_single_url_context",
+          "scoring_url_index": null
+        },
+        "disclaimer": "Risk score measures detected warning signs, not the probability of fraud. No sender, site, redirect or recipient has been independently verified. A low score is not a guarantee of safety."
+      }
+    },
+    {
+      "label": "Email header impersonation",
+      "result": {
+        "success": true,
+        "schema_version": "1.0",
+        "input_type": "email",
+        "indicators": [
+          {
+            "id": "EMAIL_REPLY_MISMATCH",
+            "title": "Reply-To domain differs",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 15,
+            "points": 15,
+            "scored": true,
+            "overlap_group": "email_reply",
+            "evidence": [
+              "From and Reply-To use different registered domains."
+            ],
+            "explanation": "Replies go to a different registered domain than the From address. This may be legitimate, but warrants caution.",
+            "recommended_action": "Confirm the reply destination independently before sending information."
+          },
+          {
+            "id": "EMAIL_RETURN_MISMATCH",
+            "title": "Different bounce domain",
+            "source": "message",
+            "severity": "LOW",
+            "weight": 0,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "email_return",
+            "evidence": [
+              "From and Return-Path use different registered domains; this can be normal for mail services."
+            ],
+            "explanation": "Return-Path differs from From. Legitimate mailing services commonly use a separate bounce domain.",
+            "recommended_action": "Treat this as context, not a fraud verdict.",
+            "exclusion_reason": "informational"
+          },
+          {
+            "id": "EMAIL_BRAND_DECEPTION",
+            "title": "Possible email brand impersonation",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "domain_deception",
+            "evidence": [
+              "From domain resembles a known brand or differs from the claimed brand in its display name."
+            ],
+            "explanation": "The From domain resembles a known brand, or the display name claims a brand while the address uses an unrelated domain.",
+            "recommended_action": "Use a known official address to verify the sender."
+          },
+          {
+            "id": "EMAIL_DMARC_FAIL",
+            "title": "Reported DMARC failure",
+            "source": "message",
+            "severity": "HIGH",
+            "weight": 25,
+            "points": 25,
+            "scored": true,
+            "overlap_group": "email_auth",
+            "evidence": [
+              "Pasted Authentication-Results reports DMARC fail."
+            ],
+            "explanation": "The pasted header reports a DMARC failure, indicating a claimed domain alignment problem if the report is genuine.",
+            "recommended_action": "Check authentication details directly in your email provider."
+          },
+          {
+            "id": "EMAIL_SPF_FAIL",
+            "title": "Reported SPF failure",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "email_auth",
+            "evidence": [
+              "Pasted Authentication-Results reports SPF fail or softfail."
+            ],
+            "explanation": "The pasted header reports SPF fail or softfail. Forwarding or misconfiguration can cause this.",
+            "recommended_action": "Review the original authentication report; do not rely on pasted headers alone.",
+            "exclusion_reason": "overlap"
+          },
+          {
+            "id": "EMAIL_DKIM_FAIL",
+            "title": "Reported DKIM failure",
+            "source": "message",
+            "severity": "MEDIUM",
+            "weight": 10,
+            "points": 0,
+            "scored": false,
+            "overlap_group": "email_auth",
+            "evidence": [
+              "Pasted Authentication-Results reports DKIM fail."
+            ],
+            "explanation": "The pasted header reports that a DKIM signature failed verification. The report itself is not independently verified here.",
+            "recommended_action": "Check the original security details in your email provider.",
+            "exclusion_reason": "overlap"
+          }
+        ],
+        "rule_score": 65,
+        "risk_score": 65,
+        "risk_category": "HIGH",
+        "score_breakdown": {
+          "message_points": 65,
+          "url_points": 0,
+          "uncapped_score": 65,
+          "final_score": 65,
+          "max_score": 100
+        },
+        "summary": "Several concerning email-header indicators were found.",
+        "detected_urls": [],
+        "email_header": {
+          "authentication": {
+            "spf": "fail",
+            "dkim": "fail",
+            "dmarc": "fail"
+          },
+          "verification_status": "unverified_pasted_headers",
+          "scope": "header_only"
+        },
+        "recommended_actions": [
+          "Confirm the reply destination independently before sending information.",
+          "Treat this as context, not a fraud verdict.",
+          "Use a known official address to verify the sender.",
+          "Check authentication details directly in your email provider.",
+          "Review the original authentication report; do not rely on pasted headers alone.",
+          "Check the original security details in your email provider.",
+          "Check the email provider’s original security details and verify the sender independently."
+        ],
+        "metadata": {
+          "engine_version": "1.5.0",
+          "score_interpretation": "heuristic_warning_strength_not_probability",
+          "verification_status": "not_independently_verified",
+          "analysis_method": "rule_based",
+          "external_requests": false
+        },
+        "disclaimer": "Risk score measures warning signs, not the probability of fraud. Pasted headers and their reported SPF, DKIM and DMARC results can be forged. No sender or signature has been independently verified. A low score is not a guarantee of safety."
+      }
+    }
+  ]
+}

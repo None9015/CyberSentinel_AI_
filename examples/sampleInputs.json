@@ -1,0 +1,62 @@
+[
+  {
+    "label": "Bank verification",
+    "input": "Dear customer, your HDFC Bank account is blocked. Share your OTP immediately to update PAN: https://hdfcbank-secure.test/login",
+    "type": "message"
+  },
+  {
+    "label": "Digital arrest",
+    "input": "This is CBI officer. A parcel in your name contains drugs. You are under digital arrest, stay on video call and transfer money to RBI safe account",
+    "type": "message"
+  },
+  {
+    "label": "KBC lottery",
+    "input": "Congratulations! You won Rs 25 lakh in KBC lottery. Contact WhatsApp to claim.",
+    "type": "message"
+  },
+  {
+    "label": "Hinglish KYC",
+    "input": "Aapka account block ho jayega. Abhi KYC update karo link pe click karke. bit.ly/EXAMPLE-TEST-ONLY",
+    "type": "message"
+  },
+  {
+    "label": "Benign bank alert",
+    "input": "Your HDFC Bank a/c XX1234 credited Rs 5000 on 05-12. Not you? Call the official bank helpline. Never share OTP.",
+    "type": "message"
+  },
+  {
+    "label": "Hindi OTP",
+    "input": "आपका खाता बंद हो जाएगा। अपना OTP तुरंत साझा करें। http://sbi-verify.test/kyc",
+    "type": "message"
+  },
+  {
+    "label": "Synthetic internship scam",
+    "input": "Guaranteed internship without interview. Pay INR 500 registration fee immediately. Contact us on Telegram.",
+    "type": "message"
+  },
+  {
+    "label": "Suspicious courier",
+    "input": "Your parcel is held at customs. Pay the parcel release fee immediately. http://courier-release.test/pay",
+    "type": "message"
+  },
+  {
+    "label": "Remote access",
+    "input": "Install AnyDesk and share your screen to verify your account.",
+    "type": "message"
+  },
+  {
+    "label": "Suspicious URL",
+    "input": "http://paypa1.test/login",
+    "type": "url"
+  },
+  {
+    "label": "Refund",
+    "input": "Pay now via U P I to claim refund. Enter your UPI PIN to receive your refund.",
+    "type": "message"
+  },
+  {
+    "label": "Email header impersonation",
+    "input": "From: HDFC Bank Support <support@hdfcbank-secure.test>\nReply-To: help@reply-service.test\nReturn-Path: <bounce@mail-service.test>\nSubject: Account verification\nAuthentication-Results: mx.receiver.test; spf=fail; dkim=fail; dmarc=fail",
+    "type": "email"
+  }
+]

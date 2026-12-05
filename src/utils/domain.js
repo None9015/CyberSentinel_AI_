@@ -1,0 +1,9 @@
+import {readFileSync} from 'node:fs';
+import {domainToASCII} from 'node:url';
+const exact=new Set(),wild=new Set(),exceptions=new Set();
+for(const raw of readFileSync(new URL('../config/public-suffix-list.dat',import.meta.url),'utf8').split('\n')){const r=raw.trim();if(!r||r.startsWith('//'))continue;const target=r.startsWith('!')?exceptions:r.startsWith('*.')?wild:exact;const ascii=domainToASCII(r.replace(/^!|^\*\./g,''));if(ascii)target.add(ascii.toLowerCase());}
+export function domainParts(host){const labels=host.toLowerCase().replace(/\.$/,'').split('.');let size=1, known=false;for(let i=0;i<labels.length;i++){const suffix=labels.slice(i).join('.');if(exceptions.has(suffix)){size=labels.length-i-1;known=true;break;}if(exact.has(suffix)){size=Math.max(size,labels.length-i);known=true;}if(i>0&&wild.has(suffix)){size=Math.max(size,labels.length-i+1);known=true;}}return {known,suffix:labels.slice(-size).join('.'),registrable:labels.length>size?labels.slice(-size-1).join('.'):null,label:labels.length>size?labels[labels.length-size-1]:'',subdomains:labels.slice(0,Math.max(0,labels.length-size-1))};}
+export function isWithin(host,domain){return host===domain||host.endsWith('.'+domain);}
+const map={'0':'o','1':'l','3':'e','4':'a','5':'s','7':'t','а':'a','е':'e','о':'o','р':'p','с':'c','х':'x','у':'y','і':'i','ӏ':'l','α':'a','ο':'o','ρ':'p','ι':'i','ν':'v','ѕ':'s'};
+export function skeleton(s){return Array.from(s.normalize('NFKC').toLowerCase(),c=>map[c]??c).join('');}
+export function distance(a,b){if(a.length>63||b.length>63)return 64;let prev=Array.from({length:b.length+1},(_,i)=>i),older;for(let i=1;i<=a.length;i++){const row=[i];for(let j=1;j<=b.length;j++){row[j]=Math.min(row[j-1]+1,prev[j]+1,prev[j-1]+(a[i-1]!==b[j-1]?1:0));if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])row[j]=Math.min(row[j],older[j-2]+1);}older=prev;prev=row;}return prev[b.length];}

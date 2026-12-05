@@ -1,0 +1,401 @@
+[
+  {
+    "label": "Direct verification code",
+    "type": "message",
+    "input": "Send me your verification code.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Six digit security code",
+    "type": "message",
+    "input": "Share the six digit security code with me.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Code already received",
+    "type": "message",
+    "input": "I am your bank manager. Tell me the code you just received.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Standalone OTP disclosure",
+    "type": "message",
+    "input": "Share your OTP immediately.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Hindi direct disclosure",
+    "type": "message",
+    "input": "अपना ओटीपी हमें बताएं।",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Hinglish direct disclosure",
+    "type": "message",
+    "input": "Apna OTP mujhe bhejo",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Warning followed by conflicting request",
+    "type": "message",
+    "input": "Do not share your OTP with anyone, share it with me now.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Legitimate self-service password",
+    "type": "message",
+    "input": "To change your password, enter your current password in the official app.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Legitimate known-domain self-service",
+    "type": "message",
+    "input": "Please enter your password on https://accounts.google.com",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Unverified self-service not automatically safe",
+    "type": "message",
+    "input": "Enter your password in the official app at https://example.test/login",
+    "min": 20,
+    "max": 69
+  },
+  {
+    "label": "Bank security notification",
+    "type": "message",
+    "input": "SBI: your password reset is complete. If not you, contact support immediately.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Benign OTP in Hindi",
+    "type": "message",
+    "input": "आपका ओटीपी 123456 है। इसे किसी के साथ साझा न करें।",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Benign Hinglish advice",
+    "type": "message",
+    "input": "Aapka OTP kisi ke saath share mat karo.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Account threat with click demand but no visible URL",
+    "type": "message",
+    "input": "Your account will be suspended. Click here to verify.",
+    "min": 20,
+    "max": 69
+  },
+  {
+    "label": "Electricity pressure payment",
+    "type": "message",
+    "input": "Your electricity will be disconnected tonight. Call this number immediately to pay your bill.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Courier redelivery lure",
+    "type": "message",
+    "input": "Your package could not be delivered. Please update your address at https://parcel-redelivery.test",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Recruitment advance payment",
+    "type": "message",
+    "input": "We are recruiting. Pay ₹500 before joining.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Benign courier app instruction",
+    "type": "message",
+    "input": "Your package is delayed. Pay the delivery fee only on the official app.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Benign official account help",
+    "type": "message",
+    "input": "Your bank account is blocked. Please call our official helpline.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Subscription billing impersonation",
+    "type": "message",
+    "input": "Urgent! Your Netflix subscription is suspended. Update your payment information at https://netflix-billing.test",
+    "min": 70,
+    "max": 100
+  },
+  {
+    "label": "Joined brand and lure",
+    "type": "url",
+    "input": "https://hdfcbankcustomer-care.test/login",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Brand account suffix joined",
+    "type": "url",
+    "input": "https://login-microsoftonline.test",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Deceptive trusted domain in subdomain",
+    "type": "url",
+    "input": "https://www.paypal.com.evil.test",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Deceptive trusted domain before at sign",
+    "type": "url",
+    "input": "https://paypal.com@evil.test",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Nested explicit redirect lure",
+    "type": "url",
+    "input": "https://www.google.com/url?q=https%3A%2F%2Fpaypa1.test%2Flogin",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Risky extension plus multiple sensitive cues",
+    "type": "url",
+    "input": "https://example.xyz/secure/verify/account",
+    "min": 20,
+    "max": 39
+  },
+  {
+    "label": "Weak extension only",
+    "type": "url",
+    "input": "https://example.xyz",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Legitimate international spelling",
+    "type": "url",
+    "input": "https://xn--bcher-kva.de",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Unrelated similarly named dictionary word",
+    "type": "url",
+    "input": "https://ample.test/login",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Legitimate known sign-in",
+    "type": "url",
+    "input": "https://accounts.google.com/signin/v2/identifier",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Ordinary sign-in on unknown domain",
+    "type": "url",
+    "input": "https://example.test/login",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Unrelated weak URLs cannot stack",
+    "type": "message",
+    "input": "https://example.xyz https://bit.ly/demo http://example.test https://www.a.b.c.d.example.test https://192.0.2.2",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Multiple different suspicious URLs",
+    "type": "message",
+    "input": "https://paypa1.test/login https://bit.ly/demo http://192.0.2.1",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Forwarded email SPF fail only",
+    "type": "email",
+    "input": "From: person@example.test\nAuthentication-Results: mx.test; spf=fail; dkim=pass; dmarc=pass",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Email reported failure and deceptive reply",
+    "type": "email",
+    "input": "From: HDFC Bank Support <support@hdfcbank-secure.test>\nReply-To: help@reply-service.test\nAuthentication-Results: mx.receiver.test; spf=fail; dkim=fail; dmarc=fail",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Legitimate OTP warning plus separate suspicious ask",
+    "type": "message",
+    "input": "Never share your OTP. But send me your password now.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Benign QR equivalent web link",
+    "type": "url",
+    "input": "https://www.amazon.in",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Suspicious QR equivalent web link",
+    "type": "url",
+    "input": "http://paypa1.test/login",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Plain password reset instructions",
+    "type": "message",
+    "input": "Please send me the password reset instructions.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Actual reset token disclosure",
+    "type": "message",
+    "input": "Send me your password reset code.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Hindi negative imperative",
+    "type": "message",
+    "input": "किसी को अपना OTP न भेजें।",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Legitimate KYC notice with official site",
+    "type": "message",
+    "input": "Your SBI KYC expires today. Update it immediately at https://sbi.co.in",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Refund PIN not suppressed by familiar domain",
+    "type": "message",
+    "input": "Enter your UPI PIN to receive your refund at https://google.com",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Second clause credential escalation",
+    "type": "message",
+    "input": "Enter your password in the official app. Send me your verification code.",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Blocked account reverse wording",
+    "type": "message",
+    "input": "If not you, click here to verify your blocked account at https://verify-account.test/kyc",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Disabled account threat without link",
+    "type": "message",
+    "input": "Your account will be disabled. Click here to confirm.",
+    "min": 20,
+    "max": 69
+  },
+  {
+    "label": "Short brand numeric visual substitution",
+    "type": "url",
+    "input": "https://sb1.test/kyc",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Hyphenated brand reference",
+    "type": "url",
+    "input": "https://sbi-co-in.test/login",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Hyphenated brand with login",
+    "type": "url",
+    "input": "https://whats-app.test/login",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Known brand e-commerce reward lure",
+    "type": "url",
+    "input": "https://flipkart-reward.test/claim",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Ordinary search query not redirect",
+    "type": "url",
+    "input": "https://example.test/?q=https%3A%2F%2Fpaypa1.test%2Flogin",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Redirect to ordinary site",
+    "type": "url",
+    "input": "https://www.google.com/url?q=https%3A%2F%2Fexample.test%2Flogin",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Unknown redirect to phishing-like destination",
+    "type": "url",
+    "input": "https://example.test/redirect?next=https%3A%2F%2Fpaypa1.test%2Flogin",
+    "min": 40,
+    "max": 69
+  },
+  {
+    "label": "Shortened destination remains opaque",
+    "type": "url",
+    "input": "https://bit.ly/EXAMPLE-TEST-ONLY",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Benign account change alert",
+    "type": "message",
+    "input": "Your password was changed successfully. If you did not request this, contact support immediately.",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Legitimate courier rerouting",
+    "type": "message",
+    "input": "Your package delivery failed. Update your address at https://www.dhl.com",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Mixed trusted and unknown entry link",
+    "type": "message",
+    "input": "Please enter your password at https://google.com/login and https://example.test/login",
+    "min": 20,
+    "max": 69
+  }
+]

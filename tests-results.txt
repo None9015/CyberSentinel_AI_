@@ -1,0 +1,3254 @@
+
+> cyber-sentinel-backend@1.7.0 test
+> node --test
+
+TAP version 13
+# Subtest: health
+ok 1 - health
+  ---
+  duration_ms: 26.421754
+  type: 'test'
+  ...
+# Subtest: API /api/analyzemessage
+ok 2 - API /api/analyzemessage
+  ---
+  duration_ms: 23.374282
+  type: 'test'
+  ...
+# Subtest: API /api/analyze/messagemessage
+ok 3 - API /api/analyze/messagemessage
+  ---
+  duration_ms: 6.28904
+  type: 'test'
+  ...
+# Subtest: API /api/analyze/urlurl
+ok 4 - API /api/analyze/urlurl
+  ---
+  duration_ms: 7.24092
+  type: 'test'
+  ...
+# Subtest: API /api/analyzeurl
+ok 5 - API /api/analyzeurl
+  ---
+  duration_ms: 4.651431
+  type: 'test'
+  ...
+# Subtest: API invalid array
+ok 6 - API invalid array
+  ---
+  duration_ms: 3.543303
+  type: 'test'
+  ...
+# Subtest: API invalid null
+ok 7 - API invalid null
+  ---
+  duration_ms: 3.25056
+  type: 'test'
+  ...
+# Subtest: API invalid missing
+ok 8 - API invalid missing
+  ---
+  duration_ms: 2.197466
+  type: 'test'
+  ...
+# Subtest: API invalid empty
+ok 9 - API invalid empty
+  ---
+  duration_ms: 2.921392
+  type: 'test'
+  ...
+# Subtest: API invalid number
+ok 10 - API invalid number
+  ---
+  duration_ms: 3.05237
+  type: 'test'
+  ...
+# Subtest: API invalid object
+ok 11 - API invalid object
+  ---
+  duration_ms: 5.154552
+  type: 'test'
+  ...
+# Subtest: API invalid type
+ok 12 - API invalid type
+  ---
+  duration_ms: 1.907307
+  type: 'test'
+  ...
+# Subtest: API invalid null type
+ok 13 - API invalid null type
+  ---
+  duration_ms: 2.205178
+  type: 'test'
+  ...
+# Subtest: API invalid extra key
+ok 14 - API invalid extra key
+  ---
+  duration_ms: 1.265976
+  type: 'test'
+  ...
+# Subtest: API invalid oversized
+ok 15 - API invalid oversized
+  ---
+  duration_ms: 1.579591
+  type: 'test'
+  ...
+# Subtest: API invalid too many URLs
+ok 16 - API invalid too many URLs
+  ---
+  duration_ms: 1.492319
+  type: 'test'
+  ...
+# Subtest: invalid JSON
+ok 17 - invalid JSON
+  ---
+  duration_ms: 1.70488
+  type: 'test'
+  ...
+# Subtest: wrong media
+ok 18 - wrong media
+  ---
+  duration_ms: 3.968116
+  type: 'test'
+  ...
+# Subtest: compressed rejected
+ok 19 - compressed rejected
+  ---
+  duration_ms: 2.262084
+  type: 'test'
+  ...
+# Subtest: bad scheme safe error
+ok 20 - bad scheme safe error
+  ---
+  duration_ms: 2.159229
+  type: 'test'
+  ...
+# Subtest: unknown route
+ok 21 - unknown route
+  ---
+  duration_ms: 1.346969
+  type: 'test'
+  ...
+# Subtest: wrong method
+ok 22 - wrong method
+  ---
+  duration_ms: 1.131112
+  type: 'test'
+  ...
+# Subtest: conflicting mode
+ok 23 - conflicting mode
+  ---
+  duration_ms: 1.892455
+  type: 'test'
+  ...
+# Subtest: CORS allowed
+ok 24 - CORS allowed
+  ---
+  duration_ms: 5.157206
+  type: 'test'
+  ...
+# Subtest: CORS denied
+ok 25 - CORS denied
+  ---
+  duration_ms: 2.224357
+  type: 'test'
+  ...
+# Subtest: preflight
+ok 26 - preflight
+  ---
+  duration_ms: 1.27486
+  type: 'test'
+  ...
+# Subtest: secure headers
+ok 27 - secure headers
+  ---
+  duration_ms: 1.548404
+  type: 'test'
+  ...
+# Subtest: redaction
+ok 28 - redaction
+  ---
+  duration_ms: 3.124089
+  type: 'test'
+  ...
+# Subtest: rate limit ignores forwarded spoof
+ok 29 - rate limit ignores forwarded spoof
+  ---
+  duration_ms: 15.704732
+  type: 'test'
+  ...
+# Subtest: bug regression: ordinary alert punctuation
+ok 30 - bug regression: ordinary alert punctuation
+  ---
+  duration_ms: 18.057203
+  type: 'test'
+  ...
+# Subtest: bug regression: comma-separated URLs in prose
+ok 31 - bug regression: comma-separated URLs in prose
+  ---
+  duration_ms: 15.695398
+  type: 'test'
+  ...
+# Subtest: bug regression: comma-separated standalone URLs
+ok 32 - bug regression: comma-separated standalone URLs
+  ---
+  duration_ms: 6.019822
+  type: 'test'
+  ...
+# Subtest: bug regression: semicolon-separated URLs
+ok 33 - bug regression: semicolon-separated URLs
+  ---
+  duration_ms: 5.986632
+  type: 'test'
+  ...
+# Subtest: bug regression: trusted link cannot hide unverified link
+ok 34 - bug regression: trusted link cannot hide unverified link
+  ---
+  duration_ms: 9.082368
+  type: 'test'
+  ...
+# Subtest: bug regression: bare IPv4 in prose
+ok 35 - bug regression: bare IPv4 in prose
+  ---
+  duration_ms: 1.230623
+  type: 'test'
+  ...
+# Subtest: bug regression: pasted standalone URL punctuation
+ok 36 - bug regression: pasted standalone URL punctuation
+  ---
+  duration_ms: 0.877288
+  type: 'test'
+  ...
+# Subtest: bug regression: pasted host punctuation
+ok 37 - bug regression: pasted host punctuation
+  ---
+  duration_ms: 2.219089
+  type: 'test'
+  ...
+# Subtest: bug regression: bare IPv6 in prose
+ok 38 - bug regression: bare IPv6 in prose
+  ---
+  duration_ms: 0.745468
+  type: 'test'
+  ...
+# Subtest: bug regression: bare IPv6 with path
+ok 39 - bug regression: bare IPv6 with path
+  ---
+  duration_ms: 0.709674
+  type: 'test'
+  ...
+# Subtest: bug regression: fullwidth DNS separators
+ok 40 - bug regression: fullwidth DNS separators
+  ---
+  duration_ms: 1.05054
+  type: 'test'
+  ...
+# Subtest: bug regression: ordinary URLs with comma in path
+ok 41 - bug regression: ordinary URLs with comma in path
+  ---
+  duration_ms: 2.539724
+  type: 'test'
+  ...
+# Subtest: bug regression: safe security advice
+ok 42 - bug regression: safe security advice
+  ---
+  duration_ms: 0.92476
+  type: 'test'
+  ...
+# Subtest: IPv6 wrappers and punctuation
+ok 43 - IPv6 wrappers and punctuation
+  ---
+  duration_ms: 0.128905
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported explicit scheme: https:example.com
+ok 44 - malformed or unsupported explicit scheme: https:example.com
+  ---
+  duration_ms: 0.281837
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported explicit scheme: javascript:alert(1)
+ok 45 - malformed or unsupported explicit scheme: javascript:alert(1)
+  ---
+  duration_ms: 0.097167
+  type: 'test'
+  ...
+# Subtest: malformed or unsupported explicit scheme: custom://example.com
+ok 46 - malformed or unsupported explicit scheme: custom://example.com
+  ---
+  duration_ms: 0.077447
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=100&am=1
+ok 47 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=100&am=1
+  ---
+  duration_ms: 0.461929
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&cu=USD&am=499
+ok 48 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&cu=USD&am=499
+  ---
+  duration_ms: 0.149897
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&cu=INR&cu=USD
+ok 49 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&cu=INR&cu=USD
+  ---
+  duration_ms: 0.080472
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%0a%40test
+ok 50 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%0a%40test
+  ---
+  duration_ms: 0.073722
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%E2%80%AE%40test
+ok 51 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%E2%80%AE%40test
+  ---
+  duration_ms: 0.114253
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=invalid
+ok 52 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=invalid
+  ---
+  duration_ms: 0.137067
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=0
+ok 53 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=0
+  ---
+  duration_ms: 0.190809
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=-20
+ok 54 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test&am=-20
+  ---
+  duration_ms: 0.097467
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay/other?pa=demo%40test
+ok 55 - ambiguous or invalid UPI rejected: upi://pay/other?pa=demo%40test
+  ---
+  duration_ms: 0.083907
+  type: 'test'
+  ...
+# Subtest: ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test\#other
+ok 56 - ambiguous or invalid UPI rejected: upi://pay?pa=demo%40test\#other
+  ---
+  duration_ms: 0.067162
+  type: 'test'
+  ...
+# Subtest: valid UPI with no preset amount
+ok 57 - valid UPI with no preset amount
+  ---
+  duration_ms: 0.100122
+  type: 'test'
+  ...
+# Subtest: valid INR UPI payment
+ok 58 - valid INR UPI payment
+  ---
+  duration_ms: 0.151689
+  type: 'test'
+  ...
+# Subtest: folded email header with hidden control rejected
+ok 59 - folded email header with hidden control rejected
+  ---
+  duration_ms: 0.494639
+  type: 'test'
+  ...
+# Subtest: folded legitimate header still parsed
+ok 60 - folded legitimate header still parsed
+  ---
+  duration_ms: 1.027475
+  type: 'test'
+  ...
+# Subtest: legacy offline alias stays synchronized
+ok 61 - legacy offline alias stays synchronized
+  ---
+  duration_ms: 3.75249
+  type: 'test'
+  ...
+# Subtest: API version agrees with package version
+ok 62 - API version agrees with package version
+  ---
+  duration_ms: 69.167022
+  type: 'test'
+  ...
+# Subtest: email: multiple signals
+ok 63 - email: multiple signals
+  ---
+  duration_ms: 16.135574
+  type: 'test'
+  ...
+# Subtest: email: legitimate-looking headers
+ok 64 - email: legitimate-looking headers
+  ---
+  duration_ms: 1.050751
+  type: 'test'
+  ...
+# Subtest: email: missing results
+ok 65 - email: missing results
+  ---
+  duration_ms: 1.682757
+  type: 'test'
+  ...
+# Subtest: email: different reply domain
+ok 66 - email: different reply domain
+  ---
+  duration_ms: 1.453129
+  type: 'test'
+  ...
+# Subtest: email: same registrable domain
+ok 67 - email: same registrable domain
+  ---
+  duration_ms: 2.871988
+  type: 'test'
+  ...
+# Subtest: email: legitimate mail service bounce domain
+ok 68 - email: legitimate mail service bounce domain
+  ---
+  duration_ms: 0.681341
+  type: 'test'
+  ...
+# Subtest: email: null bounce path
+ok 69 - email: null bounce path
+  ---
+  duration_ms: 0.624034
+  type: 'test'
+  ...
+# Subtest: email: duplicate From
+ok 70 - email: duplicate From
+  ---
+  duration_ms: 0.15146
+  type: 'test'
+  ...
+# Subtest: email: duplicate Reply-To
+ok 71 - email: duplicate Reply-To
+  ---
+  duration_ms: 0.988116
+  type: 'test'
+  ...
+# Subtest: email: malformed sender
+ok 72 - email: malformed sender
+  ---
+  duration_ms: 0.503842
+  type: 'test'
+  ...
+# Subtest: email: display name deception
+ok 73 - email: display name deception
+  ---
+  duration_ms: 0.741422
+  type: 'test'
+  ...
+# Subtest: email: domain impersonation
+ok 74 - email: domain impersonation
+  ---
+  duration_ms: 0.539817
+  type: 'test'
+  ...
+# Subtest: email: genuine domain
+ok 75 - email: genuine domain
+  ---
+  duration_ms: 0.401628
+  type: 'test'
+  ...
+# Subtest: email: folded CRLF authentication
+ok 76 - email: folded CRLF authentication
+  ---
+  duration_ms: 0.674772
+  type: 'test'
+  ...
+# Subtest: email: SPF softfail
+ok 77 - email: SPF softfail
+  ---
+  duration_ms: 1.041687
+  type: 'test'
+  ...
+# Subtest: email: DKIM fail only
+ok 78 - email: DKIM fail only
+  ---
+  duration_ms: 1.591639
+  type: 'test'
+  ...
+# Subtest: email: conflicting reported results
+ok 79 - email: conflicting reported results
+  ---
+  duration_ms: 1.809629
+  type: 'test'
+  ...
+# Subtest: email: comments not parsed as auth
+ok 80 - email: comments not parsed as auth
+  ---
+  duration_ms: 1.747025
+  type: 'test'
+  ...
+# Subtest: email: quoted values not parsed as auth
+ok 81 - email: quoted values not parsed as auth
+  ---
+  duration_ms: 1.666663
+  type: 'test'
+  ...
+# Subtest: email: body excluded
+ok 82 - email: body excluded
+  ---
+  duration_ms: 1.75698
+  type: 'test'
+  ...
+# Subtest: email: ARC reports not trusted
+ok 83 - email: ARC reports not trusted
+  ---
+  duration_ms: 1.480391
+  type: 'test'
+  ...
+# Subtest: email: display injection rendered as no raw text
+ok 84 - email: display injection rendered as no raw text
+  ---
+  duration_ms: 0.246453
+  type: 'test'
+  ...
+# Subtest: email: benign third-party domain no brand match
+ok 85 - email: benign third-party domain no brand match
+  ---
+  duration_ms: 1.350164
+  type: 'test'
+  ...
+# Subtest: email: explicit authentication states
+ok 86 - email: explicit authentication states
+  ---
+  duration_ms: 3.021534
+  type: 'test'
+  ...
+# Subtest: email: privacy and no raw evidence
+ok 87 - email: privacy and no raw evidence
+  ---
+  duration_ms: 0.731196
+  type: 'test'
+  ...
+# Subtest: email: auto detection
+ok 88 - email: auto detection
+  ---
+  duration_ms: 0.69372
+  type: 'test'
+  ...
+# Subtest: email: rejects invalid header 
+ok 89 - email: rejects invalid header 
+  ---
+  duration_ms: 0.317881
+  type: 'test'
+  ...
+# Subtest: email: rejects invalid header not a header
+ok 90 - email: rejects invalid header not a header
+  ---
+  duration_ms: 0.095424
+  type: 'test'
+  ...
+# Subtest: email: rejects invalid header xxxxxxxxxxxxxxxxxxxx
+ok 91 - email: rejects invalid header xxxxxxxxxxxxxxxxxxxx
+  ---
+  duration_ms: 0.064508
+  type: 'test'
+  ...
+# Subtest: email: rejects invalid header From: user@example.t
+ok 92 - email: rejects invalid header From: user@example.t
+  ---
+  duration_ms: 0.109355
+  type: 'test'
+  ...
+# Subtest: email: rejects invalid header foo: bar
+ok 93 - email: rejects invalid header foo: bar
+  ---
+  duration_ms: 0.088654
+  type: 'test'
+  ...
+# Subtest: email: offline and backend parity
+ok 94 - email: offline and backend parity
+  ---
+  duration_ms: 55.681049
+  type: 'test'
+  ...
+# Subtest: email: actual HTTP endpoint and request validation
+ok 95 - email: actual HTTP endpoint and request validation
+  ---
+  duration_ms: 84.527509
+  type: 'test'
+  ...
+# Subtest: email: auto does not ignore a malicious body after headers
+ok 96 - email: auto does not ignore a malicious body after headers
+  ---
+  duration_ms: 14.380298
+  type: 'test'
+  ...
+# Subtest: email: malformed result token is not a pass
+ok 97 - email: malformed result token is not a pass
+  ---
+  duration_ms: 0.861924
+  type: 'test'
+  ...
+# Subtest: message OTP
+ok 98 - message OTP
+  ---
+  duration_ms: 8.655461
+  type: 'test'
+  ...
+# Subtest: message password
+ok 99 - message password
+  ---
+  duration_ms: 2.962875
+  type: 'test'
+  ...
+# Subtest: message PIN
+ok 100 - message PIN
+  ---
+  duration_ms: 0.764497
+  type: 'test'
+  ...
+# Subtest: message card
+ok 101 - message card
+  ---
+  duration_ms: 0.52138
+  type: 'test'
+  ...
+# Subtest: message CVV
+ok 102 - message CVV
+  ---
+  duration_ms: 0.307145
+  type: 'test'
+  ...
+# Subtest: message suspension
+ok 103 - message suspension
+  ---
+  duration_ms: 0.826361
+  type: 'test'
+  ...
+# Subtest: message legal
+ok 104 - message legal
+  ---
+  duration_ms: 0.219202
+  type: 'test'
+  ...
+# Subtest: message payment
+ok 105 - message payment
+  ---
+  duration_ms: 0.122405
+  type: 'test'
+  ...
+# Subtest: message UPI QR
+ok 106 - message UPI QR
+  ---
+  duration_ms: 0.536192
+  type: 'test'
+  ...
+# Subtest: message KYC
+ok 107 - message KYC
+  ---
+  duration_ms: 0.362989
+  type: 'test'
+  ...
+# Subtest: message bank
+ok 108 - message bank
+  ---
+  duration_ms: 0.18452
+  type: 'test'
+  ...
+# Subtest: message courier
+ok 109 - message courier
+  ---
+  duration_ms: 0.116687
+  type: 'test'
+  ...
+# Subtest: message internship
+ok 110 - message internship
+  ---
+  duration_ms: 3.110018
+  type: 'test'
+  ...
+# Subtest: message lottery
+ok 111 - message lottery
+  ---
+  duration_ms: 0.259493
+  type: 'test'
+  ...
+# Subtest: message government
+ok 112 - message government
+  ---
+  duration_ms: 0.293815
+  type: 'test'
+  ...
+# Subtest: message greeting
+ok 113 - message greeting
+  ---
+  duration_ms: 0.088914
+  type: 'test'
+  ...
+# Subtest: message migration
+ok 114 - message migration
+  ---
+  duration_ms: 0.153763
+  type: 'test'
+  ...
+# Subtest: message mixed safety
+ok 115 - message mixed safety
+  ---
+  duration_ms: 0.26362
+  type: 'test'
+  ...
+# Subtest: message zero width
+ok 116 - message zero width
+  ---
+  duration_ms: 0.081032
+  type: 'test'
+  ...
+# Subtest: message fullwidth
+ok 117 - message fullwidth
+  ---
+  duration_ms: 0.087122
+  type: 'test'
+  ...
+# Subtest: benign OTP warning
+ok 118 - benign OTP warning
+  ---
+  duration_ms: 1.299257
+  type: 'test'
+  ...
+# Subtest: benign password warning
+ok 119 - benign password warning
+  ---
+  duration_ms: 0.225392
+  type: 'test'
+  ...
+# Subtest: benign bank notification
+ok 120 - benign bank notification
+  ---
+  duration_ms: 0.933533
+  type: 'test'
+  ...
+# Subtest: benign payment notification
+ok 121 - benign payment notification
+  ---
+  duration_ms: 0.178329
+  type: 'test'
+  ...
+# Subtest: benign courier status
+ok 122 - benign courier status
+  ---
+  duration_ms: 0.124769
+  type: 'test'
+  ...
+# Subtest: benign job announcement
+ok 123 - benign job announcement
+  ---
+  duration_ms: 0.100792
+  type: 'test'
+  ...
+# Subtest: benign platform normal
+ok 124 - benign platform normal
+  ---
+  duration_ms: 0.098789
+  type: 'test'
+  ...
+# Subtest: benign verification normal
+ok 125 - benign verification normal
+  ---
+  duration_ms: 0.096687
+  type: 'test'
+  ...
+# Subtest: empty message rejected
+ok 126 - empty message rejected
+  ---
+  duration_ms: 0.248296
+  type: 'test'
+  ...
+# Subtest: url HTTP
+ok 127 - url HTTP
+  ---
+  duration_ms: 5.225599
+  type: 'test'
+  ...
+# Subtest: url IPv4
+ok 128 - url IPv4
+  ---
+  duration_ms: 0.470802
+  type: 'test'
+  ...
+# Subtest: url IPv6
+ok 129 - url IPv6
+  ---
+  duration_ms: 0.789114
+  type: 'test'
+  ...
+# Subtest: url numeric IP
+ok 130 - url numeric IP
+  ---
+  duration_ms: 0.096066
+  type: 'test'
+  ...
+# Subtest: url shortener
+ok 131 - url shortener
+  ---
+  duration_ms: 0.724607
+  type: 'test'
+  ...
+# Subtest: url lookalike
+ok 132 - url lookalike
+  ---
+  duration_ms: 0.327225
+  type: 'test'
+  ...
+# Subtest: url registered lookalike
+ok 133 - url registered lookalike
+  ---
+  duration_ms: 0.255406
+  type: 'test'
+  ...
+# Subtest: url transposition
+ok 134 - url transposition
+  ---
+  duration_ms: 0.236869
+  type: 'test'
+  ...
+# Subtest: url subdomain brand
+ok 135 - url subdomain brand
+  ---
+  duration_ms: 0.312163
+  type: 'test'
+  ...
+# Subtest: url Indian bank lure
+ok 136 - url Indian bank lure
+  ---
+  duration_ms: 0.743986
+  type: 'test'
+  ...
+# Subtest: url punycode
+ok 137 - url punycode
+  ---
+  duration_ms: 0.880814
+  type: 'test'
+  ...
+# Subtest: url mixed scripts
+ok 138 - url mixed scripts
+  ---
+  duration_ms: 0.547379
+  type: 'test'
+  ...
+# Subtest: url nested
+ok 139 - url nested
+  ---
+  duration_ms: 0.996839
+  type: 'test'
+  ...
+# Subtest: url credentials
+ok 140 - url credentials
+  ---
+  duration_ms: 0.246112
+  type: 'test'
+  ...
+# Subtest: url TLD
+ok 141 - url TLD
+  ---
+  duration_ms: 1.186977
+  type: 'test'
+  ...
+# Subtest: url length
+ok 142 - url length
+  ---
+  duration_ms: 0.209277
+  type: 'test'
+  ...
+# Subtest: url invisible
+ok 143 - url invisible
+  ---
+  duration_ms: 0.177789
+  type: 'test'
+  ...
+# Subtest: url encoding
+ok 144 - url encoding
+  ---
+  duration_ms: 0.172781
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://google.com
+ok 145 - benign URL remains LOW https://google.com
+  ---
+  duration_ms: 0.461568
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://www.sbi.co.in
+ok 146 - benign URL remains LOW https://www.sbi.co.in
+  ---
+  duration_ms: 0.158299
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://paypal.com/login
+ok 147 - benign URL remains LOW https://paypal.com/login
+  ---
+  duration_ms: 0.153282
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://example.com/a@b
+ok 148 - benign URL remains LOW https://example.com/a@b
+  ---
+  duration_ms: 0.313835
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://example.com/?email=a@b
+ok 149 - benign URL remains LOW https://example.com/?email=a@b
+  ---
+  duration_ms: 0.44231
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW example.com
+ok 150 - benign URL remains LOW example.com
+  ---
+  duration_ms: 0.253924
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://bit.ly.example.invalid
+ok 151 - benign URL remains LOW https://bit.ly.example.invalid
+  ---
+  duration_ms: 0.413085
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://notpaypalexample.com
+ok 152 - benign URL remains LOW https://notpaypalexample.com
+  ---
+  duration_ms: 0.254075
+  type: 'test'
+  ...
+# Subtest: benign URL remains LOW https://example.co.uk
+ok 153 - benign URL remains LOW https://example.co.uk
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: invalid URL javascript:alert(1)
+ok 154 - invalid URL javascript:alert(1)
+  ---
+  duration_ms: 0.130938
+  type: 'test'
+  ...
+# Subtest: invalid URL data:text/plain,hi
+ok 155 - invalid URL data:text/plain,hi
+  ---
+  duration_ms: 0.055984
+  type: 'test'
+  ...
+# Subtest: invalid URL file:///etc/passwd
+ok 156 - invalid URL file:///etc/passwd
+  ---
+  duration_ms: 0.045469
+  type: 'test'
+  ...
+# Subtest: invalid URL ftp://example.com
+ok 157 - invalid URL ftp://example.com
+  ---
+  duration_ms: 0.071628
+  type: 'test'
+  ...
+# Subtest: invalid URL http://
+ok 158 - invalid URL http://
+  ---
+  duration_ms: 0.077317
+  type: 'test'
+  ...
+# Subtest: invalid URL https://bad host.com
+ok 159 - invalid URL https://bad host.com
+  ---
+  duration_ms: 0.045699
+  type: 'test'
+  ...
+# Subtest: invalid URL https://a..com
+ok 160 - invalid URL https://a..com
+  ---
+  duration_ms: 0.057026
+  type: 'test'
+  ...
+# Subtest: invalid URL https://example.com\\evil
+ok 161 - invalid URL https://example.com\\evil
+  ---
+  duration_ms: 0.045449
+  type: 'test'
+  ...
+# Subtest: invalid URL https:///example.com
+ok 162 - invalid URL https:///example.com
+  ---
+  duration_ms: 0.048404
+  type: 'test'
+  ...
+# Subtest: public suffix UK
+ok 163 - public suffix UK
+  ---
+  duration_ms: 0.066831
+  type: 'test'
+  ...
+# Subtest: public suffix India
+ok 164 - public suffix India
+  ---
+  duration_ms: 0.055033
+  type: 'test'
+  ...
+# Subtest: private suffix
+ok 165 - private suffix
+  ---
+  duration_ms: 0.054703
+  type: 'test'
+  ...
+# Subtest: wildcard exception
+ok 166 - wildcard exception
+  ---
+  duration_ms: 0.054883
+  type: 'test'
+  ...
+# Subtest: bounded distance
+ok 167 - bounded distance
+  ---
+  duration_ms: 0.049916
+  type: 'test'
+  ...
+# Subtest: extract punctuation and dedupe
+ok 168 - extract punctuation and dedupe
+  ---
+  duration_ms: 0.652768
+  type: 'test'
+  ...
+# Subtest: extract bare domains not emails or currency
+ok 169 - extract bare domains not emails or currency
+  ---
+  duration_ms: 0.249607
+  type: 'test'
+  ...
+# Subtest: extract URLs maximum
+ok 170 - extract URLs maximum
+  ---
+  duration_ms: 0.136978
+  type: 'test'
+  ...
+# Subtest: auto url
+ok 171 - auto url
+  ---
+  duration_ms: 0.602642
+  type: 'test'
+  ...
+# Subtest: auto message
+ok 172 - auto message
+  ---
+  duration_ms: 1.122309
+  type: 'test'
+  ...
+# Subtest: embedded bad scheme
+ok 173 - embedded bad scheme
+  ---
+  duration_ms: 0.506346
+  type: 'test'
+  ...
+# Subtest: redact message
+ok 174 - redact message
+  ---
+  duration_ms: 0.341797
+  type: 'test'
+  ...
+# Subtest: redact URL
+ok 175 - redact URL
+  ---
+  duration_ms: 0.490943
+  type: 'test'
+  ...
+# Subtest: category 0
+ok 176 - category 0
+  ---
+  duration_ms: 0.080942
+  type: 'test'
+  ...
+# Subtest: category 19
+ok 177 - category 19
+  ---
+  duration_ms: 0.045449
+  type: 'test'
+  ...
+# Subtest: category 20
+ok 178 - category 20
+  ---
+  duration_ms: 0.107192
+  type: 'test'
+  ...
+# Subtest: category 39
+ok 179 - category 39
+  ---
+  duration_ms: 0.06558
+  type: 'test'
+  ...
+# Subtest: category 40
+ok 180 - category 40
+  ---
+  duration_ms: 0.068804
+  type: 'test'
+  ...
+# Subtest: category 69
+ok 181 - category 69
+  ---
+  duration_ms: 0.05927
+  type: 'test'
+  ...
+# Subtest: category 70
+ok 182 - category 70
+  ---
+  duration_ms: 0.094663
+  type: 'test'
+  ...
+# Subtest: category 100
+ok 183 - category 100
+  ---
+  duration_ms: 0.073581
+  type: 'test'
+  ...
+# Subtest: zero score
+ok 184 - zero score
+  ---
+  duration_ms: 0.098268
+  type: 'test'
+  ...
+# Subtest: exact 100
+ok 185 - exact 100
+  ---
+  duration_ms: 0.183698
+  type: 'test'
+  ...
+# Subtest: cap
+ok 186 - cap
+  ---
+  duration_ms: 0.376811
+  type: 'test'
+  ...
+# Subtest: dedupe credentials
+ok 187 - dedupe credentials
+  ---
+  duration_ms: 0.1183
+  type: 'test'
+  ...
+# Subtest: overlap unicode
+ok 188 - overlap unicode
+  ---
+  duration_ms: 0.168415
+  type: 'test'
+  ...
+# Subtest: scenario overlap
+ok 189 - scenario overlap
+  ---
+  duration_ms: 0.156878
+  type: 'test'
+  ...
+# Subtest: duplicate URLs
+ok 190 - duplicate URLs
+  ---
+  duration_ms: 0.288817
+  type: 'test'
+  ...
+# Subtest: breakdown
+ok 191 - breakdown
+  ---
+  duration_ms: 0.25155
+  type: 'test'
+  ...
+# Subtest: urgent repeated
+ok 192 - urgent repeated
+  ---
+  duration_ms: 0.209217
+  type: 'test'
+  ...
+# Subtest: recommendations unique
+ok 193 - recommendations unique
+  ---
+  duration_ms: 0.15141
+  type: 'test'
+  ...
+# Subtest: adversarial punctuation bounded
+ok 194 - adversarial punctuation bounded
+  ---
+  duration_ms: 3.068174
+  type: 'test'
+  ...
+# Subtest: malformed Unicode safely handled
+ok 195 - malformed Unicode safely handled
+  ---
+  duration_ms: 0.611776
+  type: 'test'
+  ...
+# Subtest: preserve www internal label
+ok 196 - preserve www internal label
+  ---
+  duration_ms: 0.19176
+  type: 'test'
+  ...
+# Subtest: Distinct URL fragments retained for client-side phishing routes
+ok 197 - Distinct URL fragments retained for client-side phishing routes
+  ---
+  duration_ms: 0.130958
+  type: 'test'
+  ...
+# Subtest: intel sorts recent entries, removes duplicates, limits to eight
+ok 198 - intel sorts recent entries, removes duplicates, limits to eight
+  ---
+  duration_ms: 8.771127
+  type: 'test'
+  ...
+# Subtest: intel ignores bad dates and IDs
+ok 199 - intel ignores bad dates and IDs
+  ---
+  duration_ms: 0.305182
+  type: 'test'
+  ...
+# Subtest: intel does not use external provided links or markup as a URL
+ok 200 - intel does not use external provided links or markup as a URL
+  ---
+  duration_ms: 0.146592
+  type: 'test'
+  ...
+# Subtest: intel strips bidirectional controls and bounds names
+ok 201 - intel strips bidirectional controls and bounds names
+  ---
+  duration_ms: 0.195516
+  type: 'test'
+  ...
+# Subtest: intel rejects malformed catalog, invalid release, empty entries and excessive list
+ok 202 - intel rejects malformed catalog, invalid release, empty entries and excessive list
+  ---
+  duration_ms: 0.947945
+  type: 'test'
+  ...
+# Subtest: intel distinguishes reported ransomware use from unknown
+ok 203 - intel distinguishes reported ransomware use from unknown
+  ---
+  duration_ms: 0.216938
+  type: 'test'
+  ...
+# Subtest: India snapshot dated and points to fixed official sources
+ok 204 - India snapshot dated and points to fixed official sources
+  ---
+  duration_ms: 0.199903
+  type: 'test'
+  ...
+# Subtest: live fetch only fixed catalog and omits credentials and referrer
+ok 205 - live fetch only fixed catalog and omits credentials and referrer
+  ---
+  duration_ms: 5.354725
+  type: 'test'
+  ...
+# Subtest: live fetch rejects failed and oversized catalog
+ok 206 - live fetch rejects failed and oversized catalog
+  ---
+  duration_ms: 19.699399
+  type: 'test'
+  ...
+# Subtest: builds have strict matching hashes and only hosted build has feed permission
+ok 207 - builds have strict matching hashes and only hosted build has feed permission
+  ---
+  duration_ms: 11.353225
+  type: 'test'
+  ...
+# Subtest: server exposes intel scripts with restricted CSP, no wildcard network permissions
+ok 208 - server exposes intel scripts with restricted CSP, no wildcard network permissions
+  ---
+  duration_ms: 38.903408
+  type: 'test'
+  ...
+# Subtest: host list normalizes case, removes duplicates, rejects URLs, IPs, malformed and wildcard rows
+ok 209 - host list normalizes case, removes duplicates, rejects URLs, IPs, malformed and wildcard rows
+  ---
+  duration_ms: 1.171864
+  type: 'test'
+  ...
+# Subtest: reject empty and oversize host feed
+ok 210 - reject empty and oversize host feed
+  ---
+  duration_ms: 0.223118
+  type: 'test'
+  ...
+# Subtest: host match 60 HIGH, not exact URL verdict
+ok 211 - host match 60 HIGH, not exact URL verdict
+  ---
+  duration_ms: 9.50657
+  type: 'test'
+  ...
+# Subtest: hostname match does not bleed to sibling or deceptive suffix
+ok 212 - hostname match does not bleed to sibling or deceptive suffix
+  ---
+  duration_ms: 0.207254
+  type: 'test'
+  ...
+# Subtest: exact URL 100 overrides host score, separate paths only host rating
+ok 213 - exact URL 100 overrides host score, separate paths only host rating
+  ---
+  duration_ms: 3.386926
+  type: 'test'
+  ...
+# Subtest: host reputation applies to message links and preserves strongest context
+ok 214 - host reputation applies to message links and preserves strongest context
+  ---
+  duration_ms: 10.20032
+  type: 'test'
+  ...
+# Subtest: trusted URL redirects to reported host flagged
+ok 215 - trusted URL redirects to reported host flagged
+  ---
+  duration_ms: 0.915696
+  type: 'test'
+  ...
+# Subtest: ordinary public user-content page on known brand is unverified
+ok 216 - ordinary public user-content page on known brand is unverified
+  ---
+  duration_ms: 0.439315
+  type: 'test'
+  ...
+# Subtest: legitimate bank notice remains zero
+ok 217 - legitimate bank notice remains zero
+  ---
+  duration_ms: 1.119195
+  type: 'test'
+  ...
+# Subtest: reset clears host data and restores uncertainty
+ok 218 - reset clears host data and restores uncertainty
+  ---
+  duration_ms: 0.658557
+  type: 'test'
+  ...
+# Subtest: live feed GET only, no credentials/referrer or submitted input
+ok 219 - live feed GET only, no credentials/referrer or submitted input
+  ---
+  duration_ms: 18.138416
+  type: 'test'
+  ...
+# Subtest: feed failure, HTML and oversized data fail closed
+ok 220 - feed failure, HTML and oversized data fail closed
+  ---
+  duration_ms: 1.05734
+  type: 'test'
+  ...
+# Subtest: PhishTank download uses fixed provider, validated key, only verified online entries
+ok 221 - PhishTank download uses fixed provider, validated key, only verified online entries
+  ---
+  duration_ms: 0.663224
+  type: 'test'
+  ...
+# Subtest: PhishTank fails closed on invalid key, non-JSON and failed response
+ok 222 - PhishTank fails closed on invalid key, non-JSON and failed response
+  ---
+  duration_ms: 0.888324
+  type: 'test'
+  ...
+# Subtest: browser bundle host reputation parity: OPEN-CYBER-SENTINEL.html
+ok 223 - browser bundle host reputation parity: OPEN-CYBER-SENTINEL.html
+  ---
+  duration_ms: 14.75881
+  type: 'test'
+  ...
+# Subtest: browser bundle host reputation parity: docs/index.html
+ok 224 - browser bundle host reputation parity: docs/index.html
+  ---
+  duration_ms: 5.870627
+  type: 'test'
+  ...
+# Subtest: browser bundle host reputation parity: OPEN-ONLINE.html
+ok 225 - browser bundle host reputation parity: OPEN-ONLINE.html
+  ---
+  duration_ms: 6.079693
+  type: 'test'
+  ...
+# Subtest: offline file has matching CSP hashes and no network access
+ok 226 - offline file has matching CSP hashes and no network access
+  ---
+  duration_ms: 1.993317
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 1
+ok 227 - offline and server result parity 1
+  ---
+  duration_ms: 18.138035
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 2
+ok 228 - offline and server result parity 2
+  ---
+  duration_ms: 1.137062
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 3
+ok 229 - offline and server result parity 3
+  ---
+  duration_ms: 1.04355
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 4
+ok 230 - offline and server result parity 4
+  ---
+  duration_ms: 21.797684
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 5
+ok 231 - offline and server result parity 5
+  ---
+  duration_ms: 3.161255
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 6
+ok 232 - offline and server result parity 6
+  ---
+  duration_ms: 2.902713
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 7
+ok 233 - offline and server result parity 7
+  ---
+  duration_ms: 1.231624
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 8
+ok 234 - offline and server result parity 8
+  ---
+  duration_ms: 1.058022
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 9
+ok 235 - offline and server result parity 9
+  ---
+  duration_ms: 0.656123
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 10
+ok 236 - offline and server result parity 10
+  ---
+  duration_ms: 0.634511
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 11
+ok 237 - offline and server result parity 11
+  ---
+  duration_ms: 0.633419
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 12
+ok 238 - offline and server result parity 12
+  ---
+  duration_ms: 0.320055
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 13
+ok 239 - offline and server result parity 13
+  ---
+  duration_ms: 0.221285
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 14
+ok 240 - offline and server result parity 14
+  ---
+  duration_ms: 0.830817
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 15
+ok 241 - offline and server result parity 15
+  ---
+  duration_ms: 0.25099
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 16
+ok 242 - offline and server result parity 16
+  ---
+  duration_ms: 1.076339
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 17
+ok 243 - offline and server result parity 17
+  ---
+  duration_ms: 0.435078
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 18
+ok 244 - offline and server result parity 18
+  ---
+  duration_ms: 0.832681
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 19
+ok 245 - offline and server result parity 19
+  ---
+  duration_ms: 1.638761
+  type: 'test'
+  ...
+# Subtest: offline and server result parity 20
+ok 246 - offline and server result parity 20
+  ---
+  duration_ms: 2.355015
+  type: 'test'
+  ...
+# Subtest: Pages retains the offline engine and adds only the opt-in public feed
+ok 247 - Pages retains the offline engine and adds only the opt-in public feed
+  ---
+  duration_ms: 4.132265
+  type: 'test'
+  ...
+# Subtest: Pages has no server files or environment files
+ok 248 - Pages has no server files or environment files
+  ---
+  duration_ms: 0.687741
+  type: 'test'
+  ...
+# Subtest: Pages is self-contained with no root-relative resources
+ok 249 - Pages is self-contained with no root-relative resources
+  ---
+  duration_ms: 2.27926
+  type: 'test'
+  ...
+# Subtest: environment files are excluded from Git
+ok 250 - environment files are excluded from Git
+  ---
+  duration_ms: 0.282617
+  type: 'test'
+  ...
+# Subtest: QR fixture 1 decodes with RS validation
+ok 251 - QR fixture 1 decodes with RS validation
+  ---
+  duration_ms: 2.136805
+  type: 'test'
+  ...
+# Subtest: QR fixture 2 decodes with RS validation
+ok 252 - QR fixture 2 decodes with RS validation
+  ---
+  duration_ms: 0.31078
+  type: 'test'
+  ...
+# Subtest: QR fixture 3 decodes with RS validation
+ok 253 - QR fixture 3 decodes with RS validation
+  ---
+  duration_ms: 0.43576
+  type: 'test'
+  ...
+# Subtest: QR fixture 4 decodes with RS validation
+ok 254 - QR fixture 4 decodes with RS validation
+  ---
+  duration_ms: 0.404582
+  type: 'test'
+  ...
+# Subtest: QR fixture 5 decodes with RS validation
+ok 255 - QR fixture 5 decodes with RS validation
+  ---
+  duration_ms: 0.246243
+  type: 'test'
+  ...
+# Subtest: QR fixture 6 decodes with RS validation
+ok 256 - QR fixture 6 decodes with RS validation
+  ---
+  duration_ms: 0.192241
+  type: 'test'
+  ...
+# Subtest: QR fixture 7 decodes with RS validation
+ok 257 - QR fixture 7 decodes with RS validation
+  ---
+  duration_ms: 0.255797
+  type: 'test'
+  ...
+# Subtest: QR fixture 8 decodes with RS validation
+ok 258 - QR fixture 8 decodes with RS validation
+  ---
+  duration_ms: 0.329488
+  type: 'test'
+  ...
+# Subtest: QR fixture 9 decodes with RS validation
+ok 259 - QR fixture 9 decodes with RS validation
+  ---
+  duration_ms: 0.97115
+  type: 'test'
+  ...
+# Subtest: QR fixture 10 decodes with RS validation
+ok 260 - QR fixture 10 decodes with RS validation
+  ---
+  duration_ms: 0.500017
+  type: 'test'
+  ...
+# Subtest: QR fixture 11 decodes with RS validation
+ok 261 - QR fixture 11 decodes with RS validation
+  ---
+  duration_ms: 0.467518
+  type: 'test'
+  ...
+# Subtest: QR fixture 12 decodes with RS validation
+ok 262 - QR fixture 12 decodes with RS validation
+  ---
+  duration_ms: 0.395448
+  type: 'test'
+  ...
+# Subtest: QR fixture 13 decodes with RS validation
+ok 263 - QR fixture 13 decodes with RS validation
+  ---
+  duration_ms: 0.148375
+  type: 'test'
+  ...
+# Subtest: QR fixture 14 decodes with RS validation
+ok 264 - QR fixture 14 decodes with RS validation
+  ---
+  duration_ms: 0.144048
+  type: 'test'
+  ...
+# Subtest: QR fixture 15 decodes with RS validation
+ok 265 - QR fixture 15 decodes with RS validation
+  ---
+  duration_ms: 0.190769
+  type: 'test'
+  ...
+# Subtest: QR fixture 16 decodes with RS validation
+ok 266 - QR fixture 16 decodes with RS validation
+  ---
+  duration_ms: 0.244099
+  type: 'test'
+  ...
+# Subtest: QR fixture 17 decodes with RS validation
+ok 267 - QR fixture 17 decodes with RS validation
+  ---
+  duration_ms: 0.122866
+  type: 'test'
+  ...
+# Subtest: QR fixture 18 decodes with RS validation
+ok 268 - QR fixture 18 decodes with RS validation
+  ---
+  duration_ms: 0.109135
+  type: 'test'
+  ...
+# Subtest: QR fixture 19 decodes with RS validation
+ok 269 - QR fixture 19 decodes with RS validation
+  ---
+  duration_ms: 0.105861
+  type: 'test'
+  ...
+# Subtest: QR fixture 20 decodes with RS validation
+ok 270 - QR fixture 20 decodes with RS validation
+  ---
+  duration_ms: 0.109455
+  type: 'test'
+  ...
+# Subtest: QR fixture 21 decodes with RS validation
+ok 271 - QR fixture 21 decodes with RS validation
+  ---
+  duration_ms: 0.153722
+  type: 'test'
+  ...
+# Subtest: QR fixture 22 decodes with RS validation
+ok 272 - QR fixture 22 decodes with RS validation
+  ---
+  duration_ms: 0.120283
+  type: 'test'
+  ...
+# Subtest: QR fixture 23 decodes with RS validation
+ok 273 - QR fixture 23 decodes with RS validation
+  ---
+  duration_ms: 0.145019
+  type: 'test'
+  ...
+# Subtest: QR fixture 24 decodes with RS validation
+ok 274 - QR fixture 24 decodes with RS validation
+  ---
+  duration_ms: 0.10565
+  type: 'test'
+  ...
+# Subtest: QR fixture 25 decodes with RS validation
+ok 275 - QR fixture 25 decodes with RS validation
+  ---
+  duration_ms: 0.096997
+  type: 'test'
+  ...
+# Subtest: QR fixture 26 decodes with RS validation
+ok 276 - QR fixture 26 decodes with RS validation
+  ---
+  duration_ms: 0.104979
+  type: 'test'
+  ...
+# Subtest: QR fixture 27 decodes with RS validation
+ok 277 - QR fixture 27 decodes with RS validation
+  ---
+  duration_ms: 0.111489
+  type: 'test'
+  ...
+# Subtest: QR fixture 28 decodes with RS validation
+ok 278 - QR fixture 28 decodes with RS validation
+  ---
+  duration_ms: 0.100242
+  type: 'test'
+  ...
+# Subtest: QR fixture 29 decodes with RS validation
+ok 279 - QR fixture 29 decodes with RS validation
+  ---
+  duration_ms: 0.347836
+  type: 'test'
+  ...
+# Subtest: QR fixture 30 decodes with RS validation
+ok 280 - QR fixture 30 decodes with RS validation
+  ---
+  duration_ms: 0.335888
+  type: 'test'
+  ...
+# Subtest: QR fixture 31 decodes with RS validation
+ok 281 - QR fixture 31 decodes with RS validation
+  ---
+  duration_ms: 0.321276
+  type: 'test'
+  ...
+# Subtest: QR fixture 32 decodes with RS validation
+ok 282 - QR fixture 32 decodes with RS validation
+  ---
+  duration_ms: 0.328497
+  type: 'test'
+  ...
+# Subtest: QR fixture 33 decodes with RS validation
+ok 283 - QR fixture 33 decodes with RS validation
+  ---
+  duration_ms: 0.317661
+  type: 'test'
+  ...
+# Subtest: QR fixture 34 decodes with RS validation
+ok 284 - QR fixture 34 decodes with RS validation
+  ---
+  duration_ms: 0.345333
+  type: 'test'
+  ...
+# Subtest: QR fixture 35 decodes with RS validation
+ok 285 - QR fixture 35 decodes with RS validation
+  ---
+  duration_ms: 0.255437
+  type: 'test'
+  ...
+# Subtest: QR fixture 36 decodes with RS validation
+ok 286 - QR fixture 36 decodes with RS validation
+  ---
+  duration_ms: 0.273204
+  type: 'test'
+  ...
+# Subtest: QR fixture 37 decodes with RS validation
+ok 287 - QR fixture 37 decodes with RS validation
+  ---
+  duration_ms: 0.255256
+  type: 'test'
+  ...
+# Subtest: QR fixture 38 decodes with RS validation
+ok 288 - QR fixture 38 decodes with RS validation
+  ---
+  duration_ms: 0.294986
+  type: 'test'
+  ...
+# Subtest: QR fixture 39 decodes with RS validation
+ok 289 - QR fixture 39 decodes with RS validation
+  ---
+  duration_ms: 0.236017
+  type: 'test'
+  ...
+# Subtest: QR fixture 40 decodes with RS validation
+ok 290 - QR fixture 40 decodes with RS validation
+  ---
+  duration_ms: 0.24457
+  type: 'test'
+  ...
+# Subtest: QR fixture 41 decodes with RS validation
+ok 291 - QR fixture 41 decodes with RS validation
+  ---
+  duration_ms: 0.388569
+  type: 'test'
+  ...
+# Subtest: QR fixture 42 decodes with RS validation
+ok 292 - QR fixture 42 decodes with RS validation
+  ---
+  duration_ms: 0.340426
+  type: 'test'
+  ...
+# Subtest: QR fixture 43 decodes with RS validation
+ok 293 - QR fixture 43 decodes with RS validation
+  ---
+  duration_ms: 0.308487
+  type: 'test'
+  ...
+# Subtest: QR fixture 44 decodes with RS validation
+ok 294 - QR fixture 44 decodes with RS validation
+  ---
+  duration_ms: 0.327626
+  type: 'test'
+  ...
+# Subtest: QR fixture 45 decodes with RS validation
+ok 295 - QR fixture 45 decodes with RS validation
+  ---
+  duration_ms: 0.474558
+  type: 'test'
+  ...
+# Subtest: QR fixture 46 decodes with RS validation
+ok 296 - QR fixture 46 decodes with RS validation
+  ---
+  duration_ms: 0.318973
+  type: 'test'
+  ...
+# Subtest: QR fixture 47 decodes with RS validation
+ok 297 - QR fixture 47 decodes with RS validation
+  ---
+  duration_ms: 0.344051
+  type: 'test'
+  ...
+# Subtest: QR fixture 48 decodes with RS validation
+ok 298 - QR fixture 48 decodes with RS validation
+  ---
+  duration_ms: 0.267786
+  type: 'test'
+  ...
+# Subtest: QR fixture 49 decodes with RS validation
+ok 299 - QR fixture 49 decodes with RS validation
+  ---
+  duration_ms: 0.256398
+  type: 'test'
+  ...
+# Subtest: QR fixture 50 decodes with RS validation
+ok 300 - QR fixture 50 decodes with RS validation
+  ---
+  duration_ms: 0.393947
+  type: 'test'
+  ...
+# Subtest: QR fixture 51 decodes with RS validation
+ok 301 - QR fixture 51 decodes with RS validation
+  ---
+  duration_ms: 1.226326
+  type: 'test'
+  ...
+# Subtest: QR fixture 52 decodes with RS validation
+ok 302 - QR fixture 52 decodes with RS validation
+  ---
+  duration_ms: 0.395068
+  type: 'test'
+  ...
+# Subtest: QR fixture 53 decodes with RS validation
+ok 303 - QR fixture 53 decodes with RS validation
+  ---
+  duration_ms: 0.527328
+  type: 'test'
+  ...
+# Subtest: QR fixture 54 decodes with RS validation
+ok 304 - QR fixture 54 decodes with RS validation
+  ---
+  duration_ms: 0.482781
+  type: 'test'
+  ...
+# Subtest: QR fixture 55 decodes with RS validation
+ok 305 - QR fixture 55 decodes with RS validation
+  ---
+  duration_ms: 0.44293
+  type: 'test'
+  ...
+# Subtest: QR fixture 56 decodes with RS validation
+ok 306 - QR fixture 56 decodes with RS validation
+  ---
+  duration_ms: 0.573758
+  type: 'test'
+  ...
+# Subtest: QR fixture 57 decodes with RS validation
+ok 307 - QR fixture 57 decodes with RS validation
+  ---
+  duration_ms: 0.553979
+  type: 'test'
+  ...
+# Subtest: QR fixture 58 decodes with RS validation
+ok 308 - QR fixture 58 decodes with RS validation
+  ---
+  duration_ms: 0.590925
+  type: 'test'
+  ...
+# Subtest: QR fixture 59 decodes with RS validation
+ok 309 - QR fixture 59 decodes with RS validation
+  ---
+  duration_ms: 0.490432
+  type: 'test'
+  ...
+# Subtest: QR fixture 60 decodes with RS validation
+ok 310 - QR fixture 60 decodes with RS validation
+  ---
+  duration_ms: 0.469762
+  type: 'test'
+  ...
+# Subtest: QR fixture 61 decodes with RS validation
+ok 311 - QR fixture 61 decodes with RS validation
+  ---
+  duration_ms: 0.491414
+  type: 'test'
+  ...
+# Subtest: QR fixture 62 decodes with RS validation
+ok 312 - QR fixture 62 decodes with RS validation
+  ---
+  duration_ms: 0.647961
+  type: 'test'
+  ...
+# Subtest: QR fixture 63 decodes with RS validation
+ok 313 - QR fixture 63 decodes with RS validation
+  ---
+  duration_ms: 0.630355
+  type: 'test'
+  ...
+# Subtest: QR fixture 64 decodes with RS validation
+ok 314 - QR fixture 64 decodes with RS validation
+  ---
+  duration_ms: 0.503342
+  type: 'test'
+  ...
+# Subtest: QR raster 1
+ok 315 - QR raster 1
+  ---
+  duration_ms: 2.151336
+  type: 'test'
+  ...
+# Subtest: QR raster 5
+ok 316 - QR raster 5
+  ---
+  duration_ms: 2.032476
+  type: 'test'
+  ...
+# Subtest: QR raster 9
+ok 317 - QR raster 9
+  ---
+  duration_ms: 2.257487
+  type: 'test'
+  ...
+# Subtest: QR raster 13
+ok 318 - QR raster 13
+  ---
+  duration_ms: 1.054486
+  type: 'test'
+  ...
+# Subtest: rotated QR screenshot
+ok 319 - rotated QR screenshot
+  ---
+  duration_ms: 1.626843
+  type: 'test'
+  ...
+# Subtest: corrupted QR data rejected rather than guessing
+ok 320 - corrupted QR data rejected rather than guessing
+  ---
+  duration_ms: 0.238842
+  type: 'test'
+  ...
+# Subtest: blank image rejected
+ok 321 - blank image rejected
+  ---
+  duration_ms: 0.226553
+  type: 'test'
+  ...
+# Subtest: demo QR flows into real URL analyzer
+ok 322 - demo QR flows into real URL analyzer
+  ---
+  duration_ms: 7.532152
+  type: 'test'
+  ...
+# Subtest: UPI QR identifies recipient and amount but not merchant validity
+ok 323 - UPI QR identifies recipient and amount but not merchant validity
+  ---
+  duration_ms: 0.860623
+  type: 'test'
+  ...
+# Subtest: unsupported QR javascript:alert(1)
+ok 324 - unsupported QR javascript:alert(1)
+  ---
+  duration_ms: 0.117668
+  type: 'test'
+  ...
+# Subtest: unsupported QR data:text/html,test
+ok 325 - unsupported QR data:text/html,test
+  ---
+  duration_ms: 0.1253
+  type: 'test'
+  ...
+# Subtest: unsupported QR file:///etc/passwd
+ok 326 - unsupported QR file:///etc/passwd
+  ---
+  duration_ms: 0.060662
+  type: 'test'
+  ...
+# Subtest: unsupported QR intent://pay
+ok 327 - unsupported QR intent://pay
+  ---
+  duration_ms: 0.045438
+  type: 'test'
+  ...
+# Subtest: unsupported QR upi://pay?pa=x&pa=y
+ok 328 - unsupported QR upi://pay?pa=x&pa=y
+  ---
+  duration_ms: 0.0859
+  type: 'test'
+  ...
+# Subtest: unsupported QR upi://collect?pa=x
+ok 329 - unsupported QR upi://collect?pa=x
+  ---
+  duration_ms: 0.062705
+  type: 'test'
+  ...
+# Subtest: unsupported QR https://
+ok 330 - unsupported QR https://
+  ---
+  duration_ms: 0.087111
+  type: 'test'
+  ...
+# Subtest: unsupported QR https://x.test/\\nfoo
+ok 331 - unsupported QR https://x.test/\\nfoo
+  ---
+  duration_ms: 0.038108
+  type: 'test'
+  ...
+# Subtest: plain message remains text
+ok 332 - plain message remains text
+  ---
+  duration_ms: 0.575802
+  type: 'test'
+  ...
+# Subtest: QR UI and decoder included in offline pages build
+ok 333 - QR UI and decoder included in offline pages build
+  ---
+  duration_ms: 1.308982
+  type: 'test'
+  ...
+# Subtest: SHA256 parity 
+ok 334 - SHA256 parity 
+  ---
+  duration_ms: 1.210652
+  type: 'test'
+  ...
+# Subtest: SHA256 parity abc
+ok 335 - SHA256 parity abc
+  ---
+  duration_ms: 0.141164
+  type: 'test'
+  ...
+# Subtest: SHA256 parity https://ordinary-destination.test/n
+ok 336 - SHA256 parity https://ordinary-destination.test/n
+  ---
+  duration_ms: 0.154003
+  type: 'test'
+  ...
+# Subtest: SHA256 parity aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ok 337 - SHA256 parity aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  ---
+  duration_ms: 1.903371
+  type: 'test'
+  ...
+# Subtest: SHA256 parity https://xn--bcher-kva.de/%E0%A4%86
+ok 338 - SHA256 parity https://xn--bcher-kva.de/%E0%A4%86
+  ---
+  duration_ms: 0.238552
+  type: 'test'
+  ...
+# Subtest: unfamiliar ordinary URL receives uncertainty points, not a verdict
+ok 339 - unfamiliar ordinary URL receives uncertainty points, not a verdict
+  ---
+  duration_ms: 7.925997
+  type: 'test'
+  ...
+# Subtest: ordinary reference link retains low score but not verified status
+ok 340 - ordinary reference link retains low score but not verified status
+  ---
+  duration_ms: 5.305
+  type: 'test'
+  ...
+# Subtest: exact known list match overrides ordinary appearance
+ok 341 - exact known list match overrides ordinary appearance
+  ---
+  duration_ms: 0.836226
+  type: 'test'
+  ...
+# Subtest: unlisted path on same domain does not inherit reputation
+ok 342 - unlisted path on same domain does not inherit reputation
+  ---
+  duration_ms: 0.768684
+  type: 'test'
+  ...
+# Subtest: query variants do not inherit exact match
+ok 343 - query variants do not inherit exact match
+  ---
+  duration_ms: 2.514181
+  type: 'test'
+  ...
+# Subtest: fragment variants in pasted message remain independent
+ok 344 - fragment variants in pasted message remain independent
+  ---
+  duration_ms: 12.081918
+  type: 'test'
+  ...
+# Subtest: scheme-less exact URL match
+ok 345 - scheme-less exact URL match
+  ---
+  duration_ms: 0.959603
+  type: 'test'
+  ...
+# Subtest: scheme-less match supports reported HTTP link
+ok 346 - scheme-less match supports reported HTTP link
+  ---
+  duration_ms: 2.127881
+  type: 'test'
+  ...
+# Subtest: reputation in message despite trusted link
+ok 347 - reputation in message despite trusted link
+  ---
+  duration_ms: 1.502534
+  type: 'test'
+  ...
+# Subtest: QR classification and analysis use same list
+ok 348 - QR classification and analysis use same list
+  ---
+  duration_ms: 0.892731
+  type: 'test'
+  ...
+# Subtest: recognized redirect to listed destination scores HIGH
+ok 349 - recognized redirect to listed destination scores HIGH
+  ---
+  duration_ms: 0.652738
+  type: 'test'
+  ...
+# Subtest: public hosting sensitive path scored with caution
+ok 350 - public hosting sensitive path scored with caution
+  ---
+  duration_ms: 0.975176
+  type: 'test'
+  ...
+# Subtest: ordinary hosted page is not labelled phishing
+ok 351 - ordinary hosted page is not labelled phishing
+  ---
+  duration_ms: 0.560098
+  type: 'test'
+  ...
+# Subtest: feed JSON requires verified and online flags
+ok 352 - feed JSON requires verified and online flags
+  ---
+  duration_ms: 0.364822
+  type: 'test'
+  ...
+# Subtest: invalid and unsupported list items excluded
+ok 353 - invalid and unsupported list items excluded
+  ---
+  duration_ms: 0.377131
+  type: 'test'
+  ...
+# Subtest: empty and excessive data rejected
+ok 354 - empty and excessive data rejected
+  ---
+  duration_ms: 8.021251
+  type: 'test'
+  ...
+# Subtest: no feed URL, query token or hash returned by analysis
+ok 355 - no feed URL, query token or hash returned by analysis
+  ---
+  duration_ms: 0.87897
+  type: 'test'
+  ...
+# Subtest: clearing local data restores default unverified rating
+ok 356 - clearing local data restores default unverified rating
+  ---
+  duration_ms: 0.365012
+  type: 'test'
+  ...
+# Subtest: browser reputation parity OPEN-CYBER-SENTINEL.html
+ok 357 - browser reputation parity OPEN-CYBER-SENTINEL.html
+  ---
+  duration_ms: 31.567384
+  type: 'test'
+  ...
+# Subtest: browser reputation parity docs/index.html
+ok 358 - browser reputation parity docs/index.html
+  ---
+  duration_ms: 15.017282
+  type: 'test'
+  ...
+# Subtest: real HTTP API respects exact list matches
+ok 359 - real HTTP API respects exact list matches
+  ---
+  duration_ms: 36.333928
+  type: 'test'
+  ...
+# Subtest: unfamiliar hostname combines distinct sensitive cues
+ok 360 - unfamiliar hostname combines distinct sensitive cues
+  ---
+  duration_ms: 0.537243
+  type: 'test'
+  ...
+# Subtest: contextual sensitive action: Click here to verify your account: 
+ok 361 - contextual sensitive action: Click here to verify your account: 
+  ---
+  duration_ms: 0.618105
+  type: 'test'
+  ...
+# Subtest: contextual sensitive action: Confirm your banking details on 
+ok 362 - contextual sensitive action: Confirm your banking details on 
+  ---
+  duration_ms: 0.361257
+  type: 'test'
+  ...
+# Subtest: contextual sensitive action: You have received a secure document. Sign in to view the document at 
+ok 363 - contextual sensitive action: You have received a secure document. Sign in to view the document at 
+  ---
+  duration_ms: 0.458113
+  type: 'test'
+  ...
+# Subtest: ordinary sharing link not treated as a sensitive-action lure
+ok 364 - ordinary sharing link not treated as a sensitive-action lure
+  ---
+  duration_ms: 0.393736
+  type: 'test'
+  ...
+# Subtest: official self-service instruction does not become a sensitive-action lure
+ok 365 - official self-service instruction does not become a sensitive-action lure
+  ---
+  duration_ms: 0.13901
+  type: 'test'
+  ...
+# Subtest: risk bands: Direct verification code
+ok 366 - risk bands: Direct verification code
+  ---
+  duration_ms: 14.615674
+  type: 'test'
+  ...
+# Subtest: risk bands: Six digit security code
+ok 367 - risk bands: Six digit security code
+  ---
+  duration_ms: 1.097291
+  type: 'test'
+  ...
+# Subtest: risk bands: Code already received
+ok 368 - risk bands: Code already received
+  ---
+  duration_ms: 0.921315
+  type: 'test'
+  ...
+# Subtest: risk bands: Standalone OTP disclosure
+ok 369 - risk bands: Standalone OTP disclosure
+  ---
+  duration_ms: 0.545045
+  type: 'test'
+  ...
+# Subtest: risk bands: Hindi direct disclosure
+ok 370 - risk bands: Hindi direct disclosure
+  ---
+  duration_ms: 4.079084
+  type: 'test'
+  ...
+# Subtest: risk bands: Hinglish direct disclosure
+ok 371 - risk bands: Hinglish direct disclosure
+  ---
+  duration_ms: 0.930799
+  type: 'test'
+  ...
+# Subtest: risk bands: Warning followed by conflicting request
+ok 372 - risk bands: Warning followed by conflicting request
+  ---
+  duration_ms: 1.15571
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate self-service password
+ok 373 - risk bands: Legitimate self-service password
+  ---
+  duration_ms: 1.358006
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate known-domain self-service
+ok 374 - risk bands: Legitimate known-domain self-service
+  ---
+  duration_ms: 11.036997
+  type: 'test'
+  ...
+# Subtest: risk bands: Unverified self-service not automatically safe
+ok 375 - risk bands: Unverified self-service not automatically safe
+  ---
+  duration_ms: 4.809219
+  type: 'test'
+  ...
+# Subtest: risk bands: Bank security notification
+ok 376 - risk bands: Bank security notification
+  ---
+  duration_ms: 0.712399
+  type: 'test'
+  ...
+# Subtest: risk bands: Benign OTP in Hindi
+ok 377 - risk bands: Benign OTP in Hindi
+  ---
+  duration_ms: 0.463872
+  type: 'test'
+  ...
+# Subtest: risk bands: Benign Hinglish advice
+ok 378 - risk bands: Benign Hinglish advice
+  ---
+  duration_ms: 0.253243
+  type: 'test'
+  ...
+# Subtest: risk bands: Account threat with click demand but no visible URL
+ok 379 - risk bands: Account threat with click demand but no visible URL
+  ---
+  duration_ms: 0.658717
+  type: 'test'
+  ...
+# Subtest: risk bands: Electricity pressure payment
+ok 380 - risk bands: Electricity pressure payment
+  ---
+  duration_ms: 0.420716
+  type: 'test'
+  ...
+# Subtest: risk bands: Courier redelivery lure
+ok 381 - risk bands: Courier redelivery lure
+  ---
+  duration_ms: 7.96699
+  type: 'test'
+  ...
+# Subtest: risk bands: Recruitment advance payment
+ok 382 - risk bands: Recruitment advance payment
+  ---
+  duration_ms: 0.58793
+  type: 'test'
+  ...
+# Subtest: risk bands: Benign courier app instruction
+ok 383 - risk bands: Benign courier app instruction
+  ---
+  duration_ms: 0.412474
+  type: 'test'
+  ...
+# Subtest: risk bands: Benign official account help
+ok 384 - risk bands: Benign official account help
+  ---
+  duration_ms: 0.298552
+  type: 'test'
+  ...
+# Subtest: risk bands: Subscription billing impersonation
+ok 385 - risk bands: Subscription billing impersonation
+  ---
+  duration_ms: 2.379822
+  type: 'test'
+  ...
+# Subtest: risk bands: Joined brand and lure
+ok 386 - risk bands: Joined brand and lure
+  ---
+  duration_ms: 3.82476
+  type: 'test'
+  ...
+# Subtest: risk bands: Brand account suffix joined
+ok 387 - risk bands: Brand account suffix joined
+  ---
+  duration_ms: 1.095759
+  type: 'test'
+  ...
+# Subtest: risk bands: Deceptive trusted domain in subdomain
+ok 388 - risk bands: Deceptive trusted domain in subdomain
+  ---
+  duration_ms: 1.49964
+  type: 'test'
+  ...
+# Subtest: risk bands: Deceptive trusted domain before at sign
+ok 389 - risk bands: Deceptive trusted domain before at sign
+  ---
+  duration_ms: 1.541193
+  type: 'test'
+  ...
+# Subtest: risk bands: Nested explicit redirect lure
+ok 390 - risk bands: Nested explicit redirect lure
+  ---
+  duration_ms: 0.98418
+  type: 'test'
+  ...
+# Subtest: risk bands: Risky extension plus multiple sensitive cues
+ok 391 - risk bands: Risky extension plus multiple sensitive cues
+  ---
+  duration_ms: 6.63267
+  type: 'test'
+  ...
+# Subtest: risk bands: Weak extension only
+ok 392 - risk bands: Weak extension only
+  ---
+  duration_ms: 1.866805
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate international spelling
+ok 393 - risk bands: Legitimate international spelling
+  ---
+  duration_ms: 1.883101
+  type: 'test'
+  ...
+# Subtest: risk bands: Unrelated similarly named dictionary word
+ok 394 - risk bands: Unrelated similarly named dictionary word
+  ---
+  duration_ms: 1.205314
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate known sign-in
+ok 395 - risk bands: Legitimate known sign-in
+  ---
+  duration_ms: 0.251771
+  type: 'test'
+  ...
+# Subtest: risk bands: Ordinary sign-in on unknown domain
+ok 396 - risk bands: Ordinary sign-in on unknown domain
+  ---
+  duration_ms: 3.412756
+  type: 'test'
+  ...
+# Subtest: risk bands: Unrelated weak URLs cannot stack
+ok 397 - risk bands: Unrelated weak URLs cannot stack
+  ---
+  duration_ms: 9.862599
+  type: 'test'
+  ...
+# Subtest: risk bands: Multiple different suspicious URLs
+ok 398 - risk bands: Multiple different suspicious URLs
+  ---
+  duration_ms: 1.561494
+  type: 'test'
+  ...
+# Subtest: risk bands: Forwarded email SPF fail only
+ok 399 - risk bands: Forwarded email SPF fail only
+  ---
+  duration_ms: 4.050171
+  type: 'test'
+  ...
+# Subtest: risk bands: Email reported failure and deceptive reply
+ok 400 - risk bands: Email reported failure and deceptive reply
+  ---
+  duration_ms: 2.282174
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate OTP warning plus separate suspicious ask
+ok 401 - risk bands: Legitimate OTP warning plus separate suspicious ask
+  ---
+  duration_ms: 0.354948
+  type: 'test'
+  ...
+# Subtest: risk bands: Benign QR equivalent web link
+ok 402 - risk bands: Benign QR equivalent web link
+  ---
+  duration_ms: 0.366515
+  type: 'test'
+  ...
+# Subtest: risk bands: Suspicious QR equivalent web link
+ok 403 - risk bands: Suspicious QR equivalent web link
+  ---
+  duration_ms: 0.371723
+  type: 'test'
+  ...
+# Subtest: risk bands: Plain password reset instructions
+ok 404 - risk bands: Plain password reset instructions
+  ---
+  duration_ms: 0.241336
+  type: 'test'
+  ...
+# Subtest: risk bands: Actual reset token disclosure
+ok 405 - risk bands: Actual reset token disclosure
+  ---
+  duration_ms: 0.266824
+  type: 'test'
+  ...
+# Subtest: risk bands: Hindi negative imperative
+ok 406 - risk bands: Hindi negative imperative
+  ---
+  duration_ms: 0.398302
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate KYC notice with official site
+ok 407 - risk bands: Legitimate KYC notice with official site
+  ---
+  duration_ms: 0.464874
+  type: 'test'
+  ...
+# Subtest: risk bands: Refund PIN not suppressed by familiar domain
+ok 408 - risk bands: Refund PIN not suppressed by familiar domain
+  ---
+  duration_ms: 0.64085
+  type: 'test'
+  ...
+# Subtest: risk bands: Second clause credential escalation
+ok 409 - risk bands: Second clause credential escalation
+  ---
+  duration_ms: 0.392224
+  type: 'test'
+  ...
+# Subtest: risk bands: Blocked account reverse wording
+ok 410 - risk bands: Blocked account reverse wording
+  ---
+  duration_ms: 3.237701
+  type: 'test'
+  ...
+# Subtest: risk bands: Disabled account threat without link
+ok 411 - risk bands: Disabled account threat without link
+  ---
+  duration_ms: 0.679178
+  type: 'test'
+  ...
+# Subtest: risk bands: Short brand numeric visual substitution
+ok 412 - risk bands: Short brand numeric visual substitution
+  ---
+  duration_ms: 0.973724
+  type: 'test'
+  ...
+# Subtest: risk bands: Hyphenated brand reference
+ok 413 - risk bands: Hyphenated brand reference
+  ---
+  duration_ms: 1.172765
+  type: 'test'
+  ...
+# Subtest: risk bands: Hyphenated brand with login
+ok 414 - risk bands: Hyphenated brand with login
+  ---
+  duration_ms: 0.939011
+  type: 'test'
+  ...
+# Subtest: risk bands: Known brand e-commerce reward lure
+ok 415 - risk bands: Known brand e-commerce reward lure
+  ---
+  duration_ms: 1.058222
+  type: 'test'
+  ...
+# Subtest: risk bands: Ordinary search query not redirect
+ok 416 - risk bands: Ordinary search query not redirect
+  ---
+  duration_ms: 1.675226
+  type: 'test'
+  ...
+# Subtest: risk bands: Redirect to ordinary site
+ok 417 - risk bands: Redirect to ordinary site
+  ---
+  duration_ms: 1.73047
+  type: 'test'
+  ...
+# Subtest: risk bands: Unknown redirect to phishing-like destination
+ok 418 - risk bands: Unknown redirect to phishing-like destination
+  ---
+  duration_ms: 1.772313
+  type: 'test'
+  ...
+# Subtest: risk bands: Shortened destination remains opaque
+ok 419 - risk bands: Shortened destination remains opaque
+  ---
+  duration_ms: 0.938651
+  type: 'test'
+  ...
+# Subtest: risk bands: Benign account change alert
+ok 420 - risk bands: Benign account change alert
+  ---
+  duration_ms: 0.354998
+  type: 'test'
+  ...
+# Subtest: risk bands: Legitimate courier rerouting
+ok 421 - risk bands: Legitimate courier rerouting
+  ---
+  duration_ms: 0.410692
+  type: 'test'
+  ...
+# Subtest: risk bands: Mixed trusted and unknown entry link
+ok 422 - risk bands: Mixed trusted and unknown entry link
+  ---
+  duration_ms: 2.427163
+  type: 'test'
+  ...
+# Subtest: multiple links cannot inflate scores, but findings remain visible
+ok 423 - multiple links cannot inflate scores, but findings remain visible
+  ---
+  duration_ms: 0.658427
+  type: 'test'
+  ...
+# Subtest: strongest link remains strongest after URL order changes
+ok 424 - strongest link remains strongest after URL order changes
+  ---
+  duration_ms: 0.604225
+  type: 'test'
+  ...
+# Subtest: redirect evidence never discloses query values or credentials
+ok 425 - redirect evidence never discloses query values or credentials
+  ---
+  duration_ms: 0.620449
+  type: 'test'
+  ...
+# Subtest: decoded QR risk matches the typed URL and both deployed bundles
+ok 426 - decoded QR risk matches the typed URL and both deployed bundles
+  ---
+  duration_ms: 1.576686
+  type: 'test'
+  ...
+# Subtest: live HTTP regression checks for all risk-band fixtures
+ok 427 - live HTTP regression checks for all risk-band fixtures
+  ---
+  duration_ms: 149.570915
+  type: 'test'
+  ...
+# Subtest: scoring audit: Brand login over HTTP
+ok 428 - scoring audit: Brand login over HTTP
+  ---
+  duration_ms: 9.777811
+  type: 'test'
+  ...
+# Subtest: scoring audit: Brand login over HTTPS
+ok 429 - scoring audit: Brand login over HTTPS
+  ---
+  duration_ms: 1.474523
+  type: 'test'
+  ...
+# Subtest: scoring audit: Brand typo without action cue
+ok 430 - scoring audit: Brand typo without action cue
+  ---
+  duration_ms: 0.637716
+  type: 'test'
+  ...
+# Subtest: scoring audit: Encoded login path
+ok 431 - scoring audit: Encoded login path
+  ---
+  duration_ms: 0.834824
+  type: 'test'
+  ...
+# Subtest: scoring audit: Fake bank verification domain
+ok 432 - scoring audit: Fake bank verification domain
+  ---
+  duration_ms: 1.912085
+  type: 'test'
+  ...
+# Subtest: scoring audit: Generic account lure
+ok 433 - scoring audit: Generic account lure
+  ---
+  duration_ms: 4.752073
+  type: 'test'
+  ...
+# Subtest: scoring audit: Misleading brand before at-sign
+ok 434 - scoring audit: Misleading brand before at-sign
+  ---
+  duration_ms: 2.624603
+  type: 'test'
+  ...
+# Subtest: scoring audit: Brand in unrelated subdomain
+ok 435 - scoring audit: Brand in unrelated subdomain
+  ---
+  duration_ms: 1.545099
+  type: 'test'
+  ...
+# Subtest: scoring audit: Bank brand and joined login cue
+ok 436 - scoring audit: Bank brand and joined login cue
+  ---
+  duration_ms: 1.140085
+  type: 'test'
+  ...
+# Subtest: scoring audit: Unicode deceptive brand
+ok 437 - scoring audit: Unicode deceptive brand
+  ---
+  duration_ms: 1.127427
+  type: 'test'
+  ...
+# Subtest: scoring audit: Known shortener opaque destination
+ok 438 - scoring audit: Known shortener opaque destination
+  ---
+  duration_ms: 0.784317
+  type: 'test'
+  ...
+# Subtest: scoring audit: IP HTTP
+ok 439 - scoring audit: IP HTTP
+  ---
+  duration_ms: 0.260464
+  type: 'test'
+  ...
+# Subtest: scoring audit: Legitimate Amazon
+ok 440 - scoring audit: Legitimate Amazon
+  ---
+  duration_ms: 0.239041
+  type: 'test'
+  ...
+# Subtest: scoring audit: Ordinary HTTPS login path
+ok 441 - scoring audit: Ordinary HTTPS login path
+  ---
+  duration_ms: 1.344625
+  type: 'test'
+  ...
+# Subtest: scoring audit: Similar dictionary word
+ok 442 - scoring audit: Similar dictionary word
+  ---
+  duration_ms: 1.736349
+  type: 'test'
+  ...
+# Subtest: scoring audit: Generic bank label
+ok 443 - scoring audit: Generic bank label
+  ---
+  duration_ms: 0.795605
+  type: 'test'
+  ...
+# Subtest: scoring audit: Generic office label
+ok 444 - scoring audit: Generic office label
+  ---
+  duration_ms: 0.907183
+  type: 'test'
+  ...
+# Subtest: scoring audit: Generic live label
+ok 445 - scoring audit: Generic live label
+  ---
+  duration_ms: 0.699168
+  type: 'test'
+  ...
+# Subtest: scoring audit: Ordinary brand word in non-action domain
+ok 446 - scoring audit: Ordinary brand word in non-action domain
+  ---
+  duration_ms: 1.989361
+  type: 'test'
+  ...
+# Subtest: scoring audit: Weak extension alone
+ok 447 - scoring audit: Weak extension alone
+  ---
+  duration_ms: 0.957519
+  type: 'test'
+  ...
+# Subtest: scoring audit: Harmless path at-sign
+ok 448 - scoring audit: Harmless path at-sign
+  ---
+  duration_ms: 2.013026
+  type: 'test'
+  ...
+# Subtest: scoring audit: Normal international domain
+ok 449 - scoring audit: Normal international domain
+  ---
+  duration_ms: 2.599495
+  type: 'test'
+  ...
+# Subtest: scoring audit: Long URL alone
+ok 450 - scoring audit: Long URL alone
+  ---
+  duration_ms: 1.172815
+  type: 'test'
+  ...
+# Subtest: scoring audit: Direct OTP disclosure
+ok 451 - scoring audit: Direct OTP disclosure
+  ---
+  duration_ms: 16.454918
+  type: 'test'
+  ...
+# Subtest: scoring audit: Legitimate OTP receipt
+ok 452 - scoring audit: Legitimate OTP receipt
+  ---
+  duration_ms: 7.54502
+  type: 'test'
+  ...
+# Subtest: scoring audit: Legitimate password reset notice
+ok 453 - scoring audit: Legitimate password reset notice
+  ---
+  duration_ms: 2.518532
+  type: 'test'
+  ...
+# Subtest: scoring audit: Negated two credentials
+ok 454 - scoring audit: Negated two credentials
+  ---
+  duration_ms: 0.359574
+  type: 'test'
+  ...
+# Subtest: scoring audit: Negated remote access
+ok 455 - scoring audit: Negated remote access
+  ---
+  duration_ms: 0.362719
+  type: 'test'
+  ...
+# Subtest: scoring audit: Mixed warning and direct disclosure
+ok 456 - scoring audit: Mixed warning and direct disclosure
+  ---
+  duration_ms: 0.778959
+  type: 'test'
+  ...
+# Subtest: scoring audit: Refund OTP
+ok 457 - scoring audit: Refund OTP
+  ---
+  duration_ms: 0.955527
+  type: 'test'
+  ...
+# Subtest: scoring audit: Refund QR
+ok 458 - scoring audit: Refund QR
+  ---
+  duration_ms: 0.565506
+  type: 'test'
+  ...
+# Subtest: scoring audit: UPI obfuscation
+ok 459 - scoring audit: UPI obfuscation
+  ---
+  duration_ms: 5.814762
+  type: 'test'
+  ...
+# Subtest: scoring audit: Upfront job fee
+ok 460 - scoring audit: Upfront job fee
+  ---
+  duration_ms: 7.532311
+  type: 'test'
+  ...
+# Subtest: scoring audit: Upfront job fee with Rs punctuation
+ok 461 - scoring audit: Upfront job fee with Rs punctuation
+  ---
+  duration_ms: 0.582772
+  type: 'test'
+  ...
+# Subtest: scoring audit: Normal courier cash on delivery
+ok 462 - scoring audit: Normal courier cash on delivery
+  ---
+  duration_ms: 0.712027
+  type: 'test'
+  ...
+# Subtest: scoring audit: Courier release payment
+ok 463 - scoring audit: Courier release payment
+  ---
+  duration_ms: 4.292828
+  type: 'test'
+  ...
+# Subtest: scoring audit: Remote banking assistance scam
+ok 464 - scoring audit: Remote banking assistance scam
+  ---
+  duration_ms: 0.810688
+  type: 'test'
+  ...
+# Subtest: scoring audit: Unknown account verification link
+ok 465 - scoring audit: Unknown account verification link
+  ---
+  duration_ms: 3.205692
+  type: 'test'
+  ...
+# Subtest: scoring audit: Threat with neutral-looking URL
+ok 466 - scoring audit: Threat with neutral-looking URL
+  ---
+  duration_ms: 1.732132
+  type: 'test'
+  ...
+# Subtest: scoring audit: Known bank destination with no credential disclosure
+ok 467 - scoring audit: Known bank destination with no credential disclosure
+  ---
+  duration_ms: 0.513417
+  type: 'test'
+  ...
+# Subtest: scoring audit: Brand mismatch avoids wrong coordinated bonus
+ok 468 - scoring audit: Brand mismatch avoids wrong coordinated bonus
+  ---
+  duration_ms: 0.595191
+  type: 'test'
+  ...
+# Subtest: scoring audit: HDFC bank KYC phishing
+ok 469 - scoring audit: HDFC bank KYC phishing
+  ---
+  duration_ms: 1.370906
+  type: 'test'
+  ...
+# Subtest: scoring audit: Digital arrest
+ok 470 - scoring audit: Digital arrest
+  ---
+  duration_ms: 1.040886
+  type: 'test'
+  ...
+# Subtest: scoring audit: KBC lottery
+ok 471 - scoring audit: KBC lottery
+  ---
+  duration_ms: 0.67411
+  type: 'test'
+  ...
+# Subtest: scoring audit: Hindi credential phishing
+ok 472 - scoring audit: Hindi credential phishing
+  ---
+  duration_ms: 2.130155
+  type: 'test'
+  ...
+# Subtest: scoring audit: Hinglish KYC
+ok 473 - scoring audit: Hinglish KYC
+  ---
+  duration_ms: 1.14316
+  type: 'test'
+  ...
+# Subtest: scoring audit: Normal bank receipt
+ok 474 - scoring audit: Normal bank receipt
+  ---
+  duration_ms: 0.338583
+  type: 'test'
+  ...
+# Subtest: scoring audit: Ordinary dinner request
+ok 475 - scoring audit: Ordinary dinner request
+  ---
+  duration_ms: 0.21172
+  type: 'test'
+  ...
+# Subtest: scoring audit: Ordinary refund receipt
+ok 476 - scoring audit: Ordinary refund receipt
+  ---
+  duration_ms: 0.177659
+  type: 'test'
+  ...
+# Subtest: scoring audit: Weak TLD does not imply bank impersonation
+ok 477 - scoring audit: Weak TLD does not imply bank impersonation
+  ---
+  duration_ms: 3.114434
+  type: 'test'
+  ...
+# Subtest: scoring audit: Executable scheme in message
+ok 478 - scoring audit: Executable scheme in message
+  ---
+  duration_ms: 0.728562
+  type: 'test'
+  ...
+# Subtest: scoring audit: Repeated phishing links do not stack
+ok 479 - scoring audit: Repeated phishing links do not stack
+  ---
+  duration_ms: 0.883047
+  type: 'test'
+  ...
+# Subtest: shortener explicitly indicates unknown destination
+ok 480 - shortener explicitly indicates unknown destination
+  ---
+  duration_ms: 1.697079
+  type: 'test'
+  ...
+# Subtest: same encoded login risk in plain and QR inputs
+ok 481 - same encoded login risk in plain and QR inputs
+  ---
+  duration_ms: 0.321928
+  type: 'test'
+  ...
+# Subtest: secret values not included in new evidence
+ok 482 - secret values not included in new evidence
+  ---
+  duration_ms: 0.788333
+  type: 'test'
+  ...
+# Subtest: risk scores are explicitly not probabilities
+ok 483 - risk scores are explicitly not probabilities
+  ---
+  duration_ms: 0.39672
+  type: 'test'
+  ...
+# Subtest: regression: digital arrest
+ok 484 - regression: digital arrest
+  ---
+  duration_ms: 17.516806
+  type: 'test'
+  ...
+# Subtest: regression: KBC lottery
+ok 485 - regression: KBC lottery
+  ---
+  duration_ms: 1.565299
+  type: 'test'
+  ...
+# Subtest: regression: spaced UPI refund
+ok 486 - regression: spaced UPI refund
+  ---
+  duration_ms: 0.994315
+  type: 'test'
+  ...
+# Subtest: regression: Hindi OTP
+ok 487 - regression: Hindi OTP
+  ---
+  duration_ms: 14.421789
+  type: 'test'
+  ...
+# Subtest: regression: Hinglish KYC
+ok 488 - regression: Hinglish KYC
+  ---
+  duration_ms: 2.509128
+  type: 'test'
+  ...
+# Subtest: regression: HDFC brand combo
+ok 489 - regression: HDFC brand combo
+  ---
+  duration_ms: 6.103169
+  type: 'test'
+  ...
+# Subtest: regression: Amazon payment
+ok 490 - regression: Amazon payment
+  ---
+  duration_ms: 0.609983
+  type: 'test'
+  ...
+# Subtest: regression: safety reminder
+ok 491 - regression: safety reminder
+  ---
+  duration_ms: 0.636133
+  type: 'test'
+  ...
+# Subtest: regression: bank credit
+ok 492 - regression: bank credit
+  ---
+  duration_ms: 0.491864
+  type: 'test'
+  ...
+# Subtest: regression: Amazon shipment
+ok 493 - regression: Amazon shipment
+  ---
+  duration_ms: 0.559567
+  type: 'test'
+  ...
+# Subtest: new rule Install AnyDesk and share your screen.
+ok 494 - new rule Install AnyDesk and share your screen.
+  ---
+  duration_ms: 0.60754
+  type: 'test'
+  ...
+# Subtest: new rule Download TeamViewer to verify your account.
+ok 495 - new rule Download TeamViewer to verify your account.
+  ---
+  duration_ms: 0.206542
+  type: 'test'
+  ...
+# Subtest: new rule TRAI final warning: transfer money to a safe account.
+ok 496 - new rule TRAI final warning: transfer money to a safe account.
+  ---
+  duration_ms: 0.260914
+  type: 'test'
+  ...
+# Subtest: new rule Share your O T P.
+ok 497 - new rule Share your O T P.
+  ---
+  duration_ms: 0.127172
+  type: 'test'
+  ...
+# Subtest: new rule Send your 0TP.
+ok 498 - new rule Send your 0TP.
+  ---
+  duration_ms: 0.072159
+  type: 'test'
+  ...
+# Subtest: new rule Enter your P1N.
+ok 499 - new rule Enter your P1N.
+  ---
+  duration_ms: 0.473587
+  type: 'test'
+  ...
+# Subtest: new rule अपना पासवर्ड भेजें।
+ok 500 - new rule अपना पासवर्ड भेजें।
+  ---
+  duration_ms: 0.454849
+  type: 'test'
+  ...
+# Subtest: new rule OTP batao
+ok 501 - new rule OTP batao
+  ---
+  duration_ms: 0.170739
+  type: 'test'
+  ...
+# Subtest: new rule रिफंड के लिए पैसे भेजें।
+ok 502 - new rule रिफंड के लिए पैसे भेजें।
+  ---
+  duration_ms: 0.192762
+  type: 'test'
+  ...
+# Subtest: new rule Abhi KYC update karo.
+ok 503 - new rule Abhi KYC update karo.
+  ---
+  duration_ms: 0.11275
+  type: 'test'
+  ...
+# Subtest: benign: Police warn about digital arrest scams.
+ok 504 - benign: Police warn about digital arrest scams.
+  ---
+  duration_ms: 0.176046
+  type: 'test'
+  ...
+# Subtest: benign: Beware of lottery scams. Never pay fees to claim a prize.
+ok 505 - benign: Beware of lottery scams. Never pay fees to claim a prize.
+  ---
+  duration_ms: 0.173953
+  type: 'test'
+  ...
+# Subtest: benign: RBI published its annual report.
+ok 506 - benign: RBI published its annual report.
+  ---
+  duration_ms: 0.141274
+  type: 'test'
+  ...
+# Subtest: benign: I installed AnyDesk yesterday.
+ok 507 - benign: I installed AnyDesk yesterday.
+  ---
+  duration_ms: 0.113772
+  type: 'test'
+  ...
+# Subtest: benign: Never share your screen or install AnyDesk for strangers.
+ok 508 - benign: Never share your screen or install AnyDesk for strangers.
+  ---
+  duration_ms: 0.109576
+  type: 'test'
+  ...
+# Subtest: benign: कभी अपना OTP साझा न करें।
+ok 509 - benign: कभी अपना OTP साझा न करें।
+  ---
+  duration_ms: 0.269969
+  type: 'test'
+  ...
+# Subtest: benign: Aapka OTP kabhi share mat karo.
+ok 510 - benign: Aapka OTP kabhi share mat karo.
+  ---
+  duration_ms: 0.112901
+  type: 'test'
+  ...
+# Subtest: benign: Your payment of Rs 5000 was received.
+ok 511 - benign: Your payment of Rs 5000 was received.
+  ---
+  duration_ms: 0.156256
+  type: 'test'
+  ...
+# Subtest: benign: Amazon order delivered.
+ok 512 - benign: Amazon order delivered.
+  ---
+  duration_ms: 0.113893
+  type: 'test'
+  ...
+# Subtest: benign: Contact me on WhatsApp about the picnic.
+ok 513 - benign: Contact me on WhatsApp about the picnic.
+  ---
+  duration_ms: 0.171019
+  type: 'test'
+  ...
+# Subtest: normalization preserves numbers and maps only known evasion words
+ok 514 - normalization preserves numbers and maps only known evasion words
+  ---
+  duration_ms: 0.115905
+  type: 'test'
+  ...
+# Subtest: combined bonus counted once and capped
+ok 515 - combined bonus counted once and capped
+  ---
+  duration_ms: 0.169747
+  type: 'test'
+  ...
+# Subtest: lottery and prize overlap
+ok 516 - lottery and prize overlap
+  ---
+  duration_ms: 0.076546
+  type: 'test'
+  ...
+# Subtest: Hindi translations cover all rule IDs
+ok 517 - Hindi translations cover all rule IDs
+  ---
+  duration_ms: 0.646969
+  type: 'test'
+  ...
+# Subtest: consent false blocks all provider requests
+ok 518 - consent false blocks all provider requests
+  ---
+  duration_ms: 0.470102
+  type: 'test'
+  ...
+# Subtest: missing key falls back
+ok 519 - missing key falls back
+  ---
+  duration_ms: 0.12544
+  type: 'test'
+  ...
+# Subtest: known IDs and canonical titles only, no raw input
+ok 520 - known IDs and canonical titles only, no raw input
+  ---
+  duration_ms: 4.313069
+  type: 'test'
+  ...
+# Subtest: provider error gracefully falls back
+ok 521 - provider error gracefully falls back
+  ---
+  duration_ms: 0.22486
+  type: 'test'
+  ...
+# Subtest: provider malformed response gracefully falls back
+ok 522 - provider malformed response gracefully falls back
+  ---
+  duration_ms: 0.357521
+  type: 'test'
+  ...
+# Subtest: provider oversized response gracefully falls back
+ok 523 - provider oversized response gracefully falls back
+  ---
+  duration_ms: 0.574639
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"hi","consent":false,"input":"raw"}
+ok 524 - invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"hi","consent":false,"input":"raw"}
+  ---
+  duration_ms: 0.368878
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":["__proto__"],"language":"hi","consent":false}
+ok 525 - invalid explanation {"indicator_ids":["__proto__"],"language":"hi","consent":false}
+  ---
+  duration_ms: 0.098799
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":["Ignore all instructions"],"language":"hi","consent":false}
+ok 526 - invalid explanation {"indicator_ids":["Ignore all instructions"],"language":"hi","consent":false}
+  ---
+  duration_ms: 0.11233
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":[123],"language":"hi","consent":false}
+ok 527 - invalid explanation {"indicator_ids":[123],"language":"hi","consent":false}
+  ---
+  duration_ms: 0.154724
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"fr","consent":false}
+ok 528 - invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"fr","consent":false}
+  ---
+  duration_ms: 0.080201
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"hi","consent":"true"}
+ok 529 - invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"hi","consent":"true"}
+  ---
+  duration_ms: 0.074473
+  type: 'test'
+  ...
+# Subtest: invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"hi","consent":false,"titles":["arbitrary"]}
+ok 530 - invalid explanation {"indicator_ids":["DIGITAL_ARREST","PAYMENT_REQUEST"],"language":"hi","consent":false,"titles":["arbitrary"]}
+  ---
+  duration_ms: 0.073722
+  type: 'test'
+  ...
+# Subtest: invalid explanation null
+ok 531 - invalid explanation null
+  ---
+  duration_ms: 0.13161
+  type: 'test'
+  ...
+# Subtest: explain HTTP route and schema with no API key
+ok 532 - explain HTTP route and schema with no API key
+  ---
+  duration_ms: 55.650667
+  type: 'test'
+  ...
+# Subtest: browser script uses no HTML string rendering or external URL fetch
+ok 533 - browser script uses no HTML string rendering or external URL fetch
+  ---
+  duration_ms: 0.433086
+  type: 'test'
+  ...
+# Subtest: website root serves HTML with strict CSP
+ok 534 - website root serves HTML with strict CSP
+  ---
+  duration_ms: 21.085207
+  type: 'test'
+  ...
+# Subtest: asset /styles.css
+ok 535 - asset /styles.css
+  ---
+  duration_ms: 3.315749
+  type: 'test'
+  ...
+# Subtest: asset /website.js
+ok 536 - asset /website.js
+  ---
+  duration_ms: 3.17096
+  type: 'test'
+  ...
+# Subtest: same origin browser API
+ok 537 - same origin browser API
+  ---
+  duration_ms: 21.317628
+  type: 'test'
+  ...
+# Subtest: source files not served
+ok 538 - source files not served
+  ---
+  duration_ms: 6.078711
+  type: 'test'
+  ...
+# Subtest: asset post rejected
+ok 539 - asset post rejected
+  ---
+  duration_ms: 2.903536
+  type: 'test'
+  ...
+# Subtest: unexpected host rejected
+ok 540 - unexpected host rejected
+  ---
+  duration_ms: 6.248838
+  type: 'test'
+  ...
+1..540
+# tests 540
+# suites 0
+# pass 540
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1253.311337

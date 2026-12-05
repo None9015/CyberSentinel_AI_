@@ -1,0 +1,11 @@
+CYBER SENTINEL AI v1.7
+
+ONLINE REPUTATION: double-click OPEN-ONLINE.html, open in Chrome or Edge, paste a link and click Load online reputation. If local-file network access is blocked, use your GitHub Pages HTTPS site instead.
+
+OFFLINE: double-click OPEN-CYBER-SENTINEL.html. No network required; import a trusted exact URL list if desired.
+
+GITHUB: upload the extracted repository and configure Settings > Pages > main > /docs.
+
+NODE BACKEND: npm start. Optional exact URL list sync: npm run reputation:sync, then npm run build:offline and restart.
+
+The score is a warning-strength index, not a fraud probability. No loaded list is complete. See REPUTATION-UPDATE-v1.7.md.

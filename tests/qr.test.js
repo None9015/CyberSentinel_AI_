@@ -1,0 +1,13 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {decodeQRMatrix,decodeCleanQR,classifyQR,qrDemoMatrix} from '../public/qr.js';import {analyzeInput} from '../src/engine/analyzer.js';
+const fixtures=JSON.parse(readFileSync(new URL('./qr-fixtures.json',import.meta.url),'utf8'));
+function raster(m,scale=4){const width=(m.length+8)*scale,data=new Uint8ClampedArray(width*width*4).fill(255);for(let y=0;y<m.length;y++)for(let x=0;x<m.length;x++)if(m[y][x])for(let a=0;a<scale;a++)for(let b=0;b<scale;b++){const at=(((y+4)*scale+a)*width+(x+4)*scale+b)*4;data[at]=data[at+1]=data[at+2]=0;}return {width,height:width,data};}
+for(const [i,f] of fixtures.entries())test(`QR fixture ${i+1} decodes with RS validation`,()=>assert.equal(decodeQRMatrix(f.matrix),f.value));
+for(const i of [0,4,8,12])test(`QR raster ${i+1}`,()=>assert.equal(decodeCleanQR(raster(fixtures[i].matrix)),fixtures[i].value));
+test('rotated QR screenshot',()=>{const m=qrDemoMatrix,n=m.length;assert.equal(decodeCleanQR(raster(Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>m[n-1-c][r])))),'http://paypa1.test/login');});
+test('corrupted QR data rejected rather than guessing',()=>{const m=qrDemoMatrix.map(r=>r.slice());m.at(-1)[m.length-1]^=1;assert.equal(decodeQRMatrix(m),null);});
+test('blank image rejected',()=>assert.equal(decodeCleanQR({width:100,height:100,data:new Uint8ClampedArray(40000).fill(255)}),null));
+test('demo QR flows into real URL analyzer',()=>{const decoded=classifyQR(decodeCleanQR(raster(qrDemoMatrix)));assert.equal(decoded.kind,'url');assert.ok(analyzeInput(decoded.value,'url').risk_score>=25);});
+test('UPI QR identifies recipient and amount but not merchant validity',()=>assert.deepEqual(classifyQR('upi://pay?pa=demo%40example&am=499&cu=INR'),{kind:'upi',recipient:'demo@example',amount:'499'}));
+for(const input of ['javascript:alert(1)','data:text/html,test','file:///etc/passwd','intent://pay','upi://pay?pa=x&pa=y','upi://collect?pa=x','https://','https://x.test/\nfoo'])test(`unsupported QR ${input.slice(0,35)}`,()=>assert.equal(classifyQR(input).kind,'unsupported'));
+test('plain message remains text',()=>assert.deepEqual(classifyQR('Never share your OTP'),{kind:'message',value:'Never share your OTP'}));
+test('QR UI and decoder included in offline pages build',()=>{const html=readFileSync(new URL('../docs/index.html',import.meta.url),'utf8');assert.match(html,/id="qr-file"/);assert.match(html,/function decodeCleanQR/);assert.match(html,/connect-src https:\/\/raw\.githubusercontent\.com\/cisagov\/kev-data\/develop\/known_exploited_vulnerabilities\.json https:\/\/raw\.githubusercontent\.com\/Phishing-Database\/Phishing\.Database\/master\/phishing-domains-ACTIVE\.txt;/);});

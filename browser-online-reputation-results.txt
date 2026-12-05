@@ -1,0 +1,2 @@
+1440px: online fetch intercepted, successful rescore, failed refresh retained prior list, cleared list, failed initial fetch, benign and banking samples, no JS errors/overflow, only fixed feed requests.
+380px: online fetch intercepted, successful rescore, failed refresh retained prior list, cleared list, failed initial fetch, benign and banking samples, no JS errors/overflow, only fixed feed requests.

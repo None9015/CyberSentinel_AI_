@@ -1,0 +1,3 @@
+https://ordinary-destination.test/notice
+https://ordinary-destination.test/#unsafe-route
+https://ordinary-destination.test/path?reference=demo

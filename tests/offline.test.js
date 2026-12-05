@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+import {analyzeInput} from '../src/engine/analyzer.js';
+const html=readFileSync(new URL('../OPEN-CYBER-SENTINEL.html',import.meta.url),'utf8');
+const script=html.split('<script>')[1].split('</script>')[0];
+const style=html.split('<style>')[1].split('</style>')[0];
+const context=vm.createContext({URL,Response});
+vm.runInContext(script.slice(0,script.indexOf('const $=id=>'))+'\nglobalThis.analyze=analyzeInput;})();',context);
+test('offline file has matching CSP hashes and no network access',()=>{for(const content of [script,style])assert.ok(html.includes('sha256-'+createHash('sha256').update(content).digest('base64')));assert.match(html,/connect-src 'none'/);assert.doesNotMatch(script,/\bfetch\s*\(/);assert.doesNotMatch(html,/<script\s+src=/);});
+const inputs=['This is CBI officer. A parcel in your name contains drugs. You are under digital arrest, stay on video call and transfer money to RBI safe account','Congratulations! You won Rs 25 lakh in KBC lottery. Contact WhatsApp +91 98765 43210 to claim','Pay now via U P I to claim refund','आपका खाता बंद हो जाएगा। अपना OTP तुरंत साझा करें। http://sbi-verify.in/kyc','Aapka account block ho jayega. Abhi KYC update karo link pe click karke. bit.ly/3xYz','Dear customer your HDFC Bank account is blocked. Update PAN now: https://hdfcbank-secure.xyz/login','Your Amazon order failed. Update payment: http://amazon-india-pay.com/update','Never share your OTP or password with anyone. Use your official banking app.','Your HDFC Bank a/c XX1234 credited Rs 5000 on 05-12. Not you? Call 1800-xxx. Never share OTP.','Your Amazon order #123 has shipped. Track at https://www.amazon.in/gp/your-account','http://192.0.2.1/login','https://[2001:db8::1]/','http://0x7f000001/','https://xn--pple-43d.test','https://www.amazon.co.uk','https://example.co.in','http://paypa1.test/login','https://bit.ly/TEST','https://example.test/path@safe','https://google.com@example.test/'];
+for(const [i,input] of inputs.entries())test(`offline and server result parity ${i+1}`,()=>assert.deepEqual(JSON.parse(JSON.stringify(context.analyze(input))),analyzeInput(input)));

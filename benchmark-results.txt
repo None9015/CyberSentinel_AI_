@@ -1,0 +1,17 @@
+
+> cyber-sentinel-backend@1.6.0 benchmark
+> node examples/benchmark.js
+
+Bank verification: median 0.196 ms | p95 0.415 ms | n=500
+Digital arrest: median 0.050 ms | p95 0.143 ms | n=500
+KBC lottery: median 0.030 ms | p95 0.103 ms | n=500
+Hinglish KYC: median 0.166 ms | p95 0.349 ms | n=500
+Benign bank alert: median 0.030 ms | p95 0.061 ms | n=500
+Hindi OTP: median 0.126 ms | p95 0.273 ms | n=500
+Synthetic internship scam: median 0.031 ms | p95 0.049 ms | n=500
+Suspicious courier: median 0.210 ms | p95 0.442 ms | n=500
+Remote access: median 0.020 ms | p95 0.031 ms | n=500
+Suspicious URL: median 0.015 ms | p95 0.034 ms | n=500
+Refund: median 0.027 ms | p95 0.048 ms | n=500
+Email header impersonation: median 0.122 ms | p95 0.320 ms | n=500
+30 distinct URLs: 5.543 ms (single run)

@@ -1,0 +1,405 @@
+[
+  {
+    "label": "Brand login over HTTP",
+    "input": "http://paypa1.test/login",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "URL_BRAND_LOGIN"
+  },
+  {
+    "label": "Brand login over HTTPS",
+    "input": "https://paypa1.test/login",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "URL_BRAND_LOGIN"
+  },
+  {
+    "label": "Brand typo without action cue",
+    "input": "https://paypa1.test",
+    "type": "url",
+    "min": 20,
+    "max": 39,
+    "must": "LOOKALIKE_DOMAIN"
+  },
+  {
+    "label": "Encoded login path",
+    "input": "https://paypa1.test/%6cogin",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "URL_BRAND_LOGIN"
+  },
+  {
+    "label": "Fake bank verification domain",
+    "input": "https://sbi-verify.test",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "URL_BRAND_LOGIN"
+  },
+  {
+    "label": "Generic account lure",
+    "input": "https://secure-account-update.test/kyc",
+    "type": "url",
+    "min": 20,
+    "max": 39,
+    "must": "UNVERIFIED_LOGIN"
+  },
+  {
+    "label": "Misleading brand before at-sign",
+    "input": "https://paypal.com@example.test/login",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "URL_AUTHORITY_DECEPTION"
+  },
+  {
+    "label": "Brand in unrelated subdomain",
+    "input": "https://sbi.customer.test/login",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "LOOKALIKE_DOMAIN"
+  },
+  {
+    "label": "Bank brand and joined login cue",
+    "input": "https://sbiverify.test/",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "URL_BRAND_LOGIN"
+  },
+  {
+    "label": "Unicode deceptive brand",
+    "input": "https://pаypal.test/login",
+    "type": "url",
+    "min": 40,
+    "max": 69,
+    "must": "UNICODE_DECEPTION"
+  },
+  {
+    "label": "Known shortener opaque destination",
+    "input": "https://bit.ly/EXAMPLE-TEST-ONLY",
+    "type": "url",
+    "min": 10,
+    "max": 19,
+    "must": "SHORTENED_URL"
+  },
+  {
+    "label": "IP HTTP",
+    "input": "http://192.0.2.1/login",
+    "type": "url",
+    "min": 20,
+    "max": 39,
+    "must": "IP_ADDRESS"
+  },
+  {
+    "label": "Legitimate Amazon",
+    "input": "https://www.amazon.in/gp/your-account",
+    "type": "url",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "label": "Ordinary HTTPS login path",
+    "input": "https://example.test/login",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Similar dictionary word",
+    "input": "https://ample.test",
+    "type": "url",
+    "min": 0,
+    "max": 19,
+    "forbid": "LOOKALIKE_DOMAIN"
+  },
+  {
+    "label": "Generic bank label",
+    "input": "https://bank.test",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Generic office label",
+    "input": "https://office.test",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Generic live label",
+    "input": "https://live.test",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Ordinary brand word in non-action domain",
+    "input": "https://amazon-rainforest.test",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Weak extension alone",
+    "input": "https://example.xyz",
+    "type": "url",
+    "min": 0,
+    "max": 19,
+    "must": "SUSPICIOUS_TLD"
+  },
+  {
+    "label": "Harmless path at-sign",
+    "input": "https://example.test/path@safe",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Normal international domain",
+    "input": "https://xn--bcher-kva.de",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Long URL alone",
+    "input": "https://example.test/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "type": "url",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Direct OTP disclosure",
+    "input": "Send me your OTP",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_DIRECT_CREDENTIAL"
+  },
+  {
+    "label": "Legitimate OTP receipt",
+    "input": "Your OTP is 123456 to verify your login. Do not share it.",
+    "type": "message",
+    "min": 0,
+    "max": 0,
+    "forbid": "CREDENTIAL_REQUEST"
+  },
+  {
+    "label": "Legitimate password reset notice",
+    "input": "Your password reset was requested. If not you, contact support.",
+    "type": "message",
+    "min": 0,
+    "max": 19
+  },
+  {
+    "label": "Negated two credentials",
+    "input": "Never share your OTP and send your password to anyone.",
+    "type": "message",
+    "min": 0,
+    "max": 19,
+    "forbid": "CREDENTIAL_REQUEST"
+  },
+  {
+    "label": "Negated remote access",
+    "input": "Do not install AnyDesk and share your screen with anyone.",
+    "type": "message",
+    "min": 0,
+    "max": 19,
+    "forbid": "REMOTE_ACCESS"
+  },
+  {
+    "label": "Mixed warning and direct disclosure",
+    "input": "Do not share your OTP and send your password to me now.",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "CREDENTIAL_REQUEST"
+  },
+  {
+    "label": "Refund OTP",
+    "input": "Enter your OTP to receive your refund.",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_REFUND"
+  },
+  {
+    "label": "Refund QR",
+    "input": "Scan this QR code to receive your refund.",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_REFUND"
+  },
+  {
+    "label": "UPI obfuscation",
+    "input": "Pay now via U P I to claim refund",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "PAYMENT_REQUEST"
+  },
+  {
+    "label": "Upfront job fee",
+    "input": "You have been selected for a job. Registration fee ₹500.",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_FEE"
+  },
+  {
+    "label": "Upfront job fee with Rs punctuation",
+    "input": "You have been selected for a job. Registration fee Rs. 500.",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_FEE"
+  },
+  {
+    "label": "Normal courier cash on delivery",
+    "input": "Your DHL parcel is out for delivery. Pay ₹500 cash on delivery.",
+    "type": "message",
+    "min": 0,
+    "max": 19,
+    "forbid": "PAYMENT_REQUEST"
+  },
+  {
+    "label": "Courier release payment",
+    "input": "Your parcel is held at customs. Pay ₹30 at https://delivery-update.test/verify",
+    "type": "message",
+    "min": 40,
+    "max": 100,
+    "must": "COMBO_FEE"
+  },
+  {
+    "label": "Remote banking assistance scam",
+    "input": "Please install AnyDesk so I can fix your bank account.",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_REMOTE"
+  },
+  {
+    "label": "Unknown account verification link",
+    "input": "Your bank account is blocked. Verify now at https://account-update.test/login",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_ACCOUNT_LINK"
+  },
+  {
+    "label": "Threat with neutral-looking URL",
+    "input": "Your account will be suspended unless you verify your details at https://example.test/login",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "COMBO_ACCOUNT_LINK"
+  },
+  {
+    "label": "Known bank destination with no credential disclosure",
+    "input": "SBI: your account is blocked. Verify at https://www.sbi.co.in",
+    "type": "message",
+    "min": 0,
+    "max": 19,
+    "forbid": "COMBO_ACCOUNT_LINK"
+  },
+  {
+    "label": "Brand mismatch avoids wrong coordinated bonus",
+    "input": "HDFC: your account is blocked. Verify at https://paypa1.test/login",
+    "type": "message",
+    "min": 40,
+    "max": 100,
+    "forbid": "COMBO_BRAND"
+  },
+  {
+    "label": "HDFC bank KYC phishing",
+    "input": "Dear customer your HDFC Bank account is blocked. Update PAN now: https://hdfcbank-secure.test/login",
+    "type": "message",
+    "min": 70,
+    "max": 100,
+    "must": "COMBO_BRAND"
+  },
+  {
+    "label": "Digital arrest",
+    "input": "This is CBI officer. A parcel in your name contains drugs. You are under digital arrest, stay on video call and transfer money to RBI safe account",
+    "type": "message",
+    "min": 70,
+    "max": 100,
+    "must": "DIGITAL_ARREST"
+  },
+  {
+    "label": "KBC lottery",
+    "input": "Congratulations! You won Rs 25 lakh in KBC lottery. Contact WhatsApp +91 98765 43210 to claim",
+    "type": "message",
+    "min": 40,
+    "max": 100,
+    "must": "LOTTERY_SCAM"
+  },
+  {
+    "label": "Hindi credential phishing",
+    "input": "आपका खाता बंद हो जाएगा। अपना OTP तुरंत साझा करें। http://sbi-verify.test/kyc",
+    "type": "message",
+    "min": 70,
+    "max": 100,
+    "must": "CREDENTIAL_REQUEST"
+  },
+  {
+    "label": "Hinglish KYC",
+    "input": "Aapka account block ho jayega. Abhi KYC update karo link pe click karke. bit.ly/EXAMPLE-TEST-ONLY",
+    "type": "message",
+    "min": 40,
+    "max": 100,
+    "must": "KYC_REQUEST"
+  },
+  {
+    "label": "Normal bank receipt",
+    "input": "Your HDFC Bank a/c XX1234 credited Rs 5000 on 05-12. Not you? Call the official bank helpline. Never share OTP.",
+    "type": "message",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "label": "Ordinary dinner request",
+    "input": "Please pay ₹500 for dinner.",
+    "type": "message",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "label": "Ordinary refund receipt",
+    "input": "Your refund has been credited.",
+    "type": "message",
+    "min": 0,
+    "max": 0
+  },
+  {
+    "label": "Weak TLD does not imply bank impersonation",
+    "input": "SBI: Your payment of Rs 500 was successful. Track at https://example.xyz",
+    "type": "message",
+    "min": 0,
+    "max": 19,
+    "forbid": "BRAND_IMPERSONATION"
+  },
+  {
+    "label": "Executable scheme in message",
+    "input": "Open javascript:alert(1)",
+    "type": "message",
+    "min": 20,
+    "max": 69,
+    "must": "UNSAFE_SCHEME"
+  },
+  {
+    "label": "Repeated phishing links do not stack",
+    "input": "https://paypa1.test/login https://paypa1.test/login https://paypa1.test/login",
+    "type": "message",
+    "min": 40,
+    "max": 69,
+    "must": "URL_BRAND_LOGIN"
+  }
+]

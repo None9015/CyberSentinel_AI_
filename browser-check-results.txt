@@ -1,0 +1,3 @@
+offline-desktop: PASS — seven scoring UI cases, local reputation import and reset, banking, Hindi explanation, QR, email, navigation, no HTTP requests, no JS errors or horizontal overflow.
+offline-mobile: PASS — seven scoring UI cases, local reputation import and reset, banking, Hindi explanation, QR, email, navigation, no HTTP requests, no JS errors or horizontal overflow.
+pages-desktop: PASS — seven scoring UI cases, local reputation import and reset, banking, Hindi explanation, QR, email, navigation, no HTTP requests, no JS errors or horizontal overflow.
